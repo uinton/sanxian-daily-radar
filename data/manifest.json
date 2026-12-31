@@ -3,16 +3,16 @@
  "windowDays": 8,
  "today": "2026-12-31",
  "latestDate": "2026-12-31",
- "updatedAt": "2026-12-31T14:33:03+08:00",
- "runAt": "2026-12-31 14:33",
+ "updatedAt": "2026-12-31T14:40:46+08:00",
+ "runAt": "2026-12-31 14:40",
  "days": [
   {
    "date": "2026-12-31",
    "weekday": "周四",
    "available": true,
    "status": "ok",
-   "generatedAt": "2026-12-31T14:33:03+08:00",
-   "runAt": "2026-12-31 14:33",
+   "generatedAt": "2026-12-31T14:40:46+08:00",
+   "runAt": "2026-12-31 14:40",
    "total": 54,
    "counts": {
     "beidirui": {

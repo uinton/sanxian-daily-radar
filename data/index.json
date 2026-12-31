@@ -3,8 +3,8 @@
  "date": "2026-12-31",
  "weekday": "周四",
  "latestDate": "2026-12-31",
- "runAt": "2026-12-31 14:33",
- "generatedAt": "2026-12-31T14:33:03+08:00",
+ "runAt": "2026-12-31 14:40",
+ "generatedAt": "2026-12-31T14:40:46+08:00",
  "status": "ok",
  "runLabel": "每日自动扫描",
  "sourceNote": "自动扫描完成：16/16 个探针正常返回；新增 10 条线索池条目。",
@@ -9122,16 +9122,16 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 8,
+   "fresh": 9,
    "matched": 5,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 2,
+   "older": 1,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3803,
+   "durationMs": 3275,
    "topTitles": [
     "卫生监督所并入市疾控中心,完成疾控与卫生监督的深度融合!组织30余...",
     "我市一起卫生监督案例获评2025年度全省传染病防治监督优秀案例",
@@ -9143,16 +9143,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E5%85%AC%E5%85%B1%E5%9C%BA%E6%89%80+%E5%8D%AB%E7%94%9F%E7%9B%91%E7%9D%A3",
      "status": "ok",
      "fetched": 10,
-     "fresh": 8,
+     "fresh": 9,
      "matched": 5,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 2,
+     "older": 1,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 3803
+     "durationMs": 3275
     }
    ]
   },
@@ -9172,16 +9172,16 @@
    "status": "ok",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
    "fetched": 36,
-   "fresh": 19,
+   "fresh": 18,
    "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 11,
+   "older": 8,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3630,
+   "durationMs": 4759,
    "topTitles": [
     "《控烟法》新规定于2027年1月1日生效 《控烟法》新规定于2027年1月1日生效"
    ],
@@ -9191,16 +9191,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E5%85%AC%E5%85%B1%E5%9C%BA%E6%89%80+%E6%8E%A7%E7%83%9F",
      "status": "no_match",
      "fetched": 10,
-     "fresh": 3,
+     "fresh": 2,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 7,
+     "older": 8,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1868
+     "durationMs": 3127
     },
     {
      "engine": "必应网页",
@@ -9211,12 +9211,12 @@
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 4,
+     "older": 0,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 197
+     "durationMs": 110
     },
     {
      "engine": "Google新闻RSS",
@@ -9232,7 +9232,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 264
+     "durationMs": 221
     }
    ]
   },
@@ -9261,7 +9261,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1688,
+   "durationMs": 4219,
    "topTitles": [
     "张家口经开区城管局常态化整治餐饮油烟",
     "整治餐饮油烟污染!武川县开展专项联合检查",
@@ -9282,7 +9282,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1688
+     "durationMs": 4219
     }
    ]
   },
@@ -9301,17 +9301,17 @@
    "googleUrl": "https://news.google.com/rss/search?q=%E9%85%92%E5%BA%97+%E5%8D%AB%E7%94%9F+%E5%A4%84%E7%BD%9A+when%3A10d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
    "status": "no_match",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
-   "fetched": 23,
+   "fetched": 14,
    "fresh": 6,
    "matched": 0,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 17,
+   "older": 7,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 5111,
+   "durationMs": 3288,
    "topTitles": [],
    "attempts": [
     {
@@ -9328,23 +9328,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 3373
+     "durationMs": 1671
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E9%85%92%E5%BA%97+%E5%8D%AB%E7%94%9F+%E5%A4%84%E7%BD%9A&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt14400",
-     "status": "filtered",
-     "fetched": 10,
+     "status": "no_match",
+     "fetched": 1,
      "fresh": 0,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 10,
+     "older": 0,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 177
+     "durationMs": 115
     },
     {
      "engine": "Google新闻RSS",
@@ -9360,7 +9360,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 260
+     "durationMs": 201
     }
    ]
   },
@@ -9380,16 +9380,16 @@
    "status": "no_match",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
    "fetched": 20,
-   "fresh": 0,
+   "fresh": 2,
    "matched": 0,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 12,
+   "older": 15,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 5057,
+   "durationMs": 3575,
    "topTitles": [],
    "attempts": [
     {
@@ -9406,23 +9406,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 3275
+     "durationMs": 1979
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E5%AD%A6%E6%A0%A1+%E5%8D%AB%E7%94%9F+%E6%8A%BD%E6%A3%80&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt20160",
      "status": "no_match",
      "fetched": 10,
-     "fresh": 0,
+     "fresh": 2,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 3,
+     "older": 6,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 169
+     "durationMs": 113
     },
     {
      "engine": "Google新闻RSS",
@@ -9438,7 +9438,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 313
+     "durationMs": 181
     }
    ]
   },
@@ -9456,18 +9456,18 @@
    "fallbackUrl": "https://www.bing.com/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt14400",
    "googleUrl": "https://news.google.com/rss/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F+when%3A10d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
    "status": "no_match",
-   "engine": "360资讯 + 必应网页 + Google新闻RSS",
-   "fetched": 78,
-   "fresh": 67,
+   "engine": "360资讯 + 必应网页",
+   "fetched": 20,
+   "fresh": 9,
    "matched": 0,
-   "aiDropped": 1,
+   "aiDropped": 0,
    "duplicate": 0,
-   "older": 10,
+   "older": 7,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
-   "error": "",
-   "durationMs": 5038,
+   "error": "Google新闻RSS: HTTP 429",
+   "durationMs": 3524,
    "topTitles": [],
    "attempts": [
     {
@@ -9484,39 +9484,39 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 3210
+     "durationMs": 1686
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt14400",
-     "status": "filtered",
+     "status": "no_match",
      "fetched": 10,
      "fresh": 0,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 10,
+     "older": 7,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 187
+     "durationMs": 172
     },
     {
      "engine": "Google新闻RSS",
      "url": "https://news.google.com/rss/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F+when%3A10d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-     "status": "no_match",
-     "fetched": 58,
-     "fresh": 58,
+     "status": "error",
+     "fetched": 0,
+     "fresh": 0,
      "matched": 0,
-     "aiDropped": 1,
+     "aiDropped": 0,
      "duplicate": 0,
      "older": 0,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
-     "error": "",
-     "durationMs": 340
+     "error": "HTTP 429",
+     "durationMs": 364
     }
    ]
   },
@@ -9545,7 +9545,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1733,
+   "durationMs": 2791,
    "topTitles": [
     "考证书、打太极、当陪审员:67岁教师把退休生活过成\"第二课堂\""
    ],
@@ -9564,7 +9564,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1733
+     "durationMs": 2791
     }
    ]
   },
@@ -9593,7 +9593,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1841,
+   "durationMs": 2874,
    "topTitles": [
     "带出一群\"巧手\",大庆退休女工用非遗\"鱼皮画\",刻画生动油田故事"
    ],
@@ -9612,7 +9612,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1841
+     "durationMs": 2874
     }
    ]
   },
@@ -9641,7 +9641,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1956,
+   "durationMs": 2232,
    "topTitles": [
     "70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位",
     "郑强已确认:离开杭州,去贵州当校长,临近退休又去了山西"
@@ -9661,7 +9661,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1956
+     "durationMs": 2232
     }
    ]
   },
@@ -9681,16 +9681,16 @@
    "status": "no_match",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
    "fetched": 38,
-   "fresh": 26,
+   "fresh": 28,
    "matched": 0,
-   "aiDropped": 0,
+   "aiDropped": 5,
    "duplicate": 0,
-   "older": 8,
+   "older": 5,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 4651,
+   "durationMs": 4437,
    "topTitles": [],
    "attempts": [
     {
@@ -9707,23 +9707,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2851
+     "durationMs": 2768
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E8%80%81%E5%B9%B4%E5%A4%A7%E5%AD%A6+%E5%AD%A6%E5%91%98&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt8640",
-     "status": "no_match",
+     "status": "filtered",
      "fetched": 10,
-     "fresh": 0,
+     "fresh": 2,
      "matched": 0,
-     "aiDropped": 0,
+     "aiDropped": 5,
      "duplicate": 0,
-     "older": 8,
+     "older": 5,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 194
+     "durationMs": 132
     },
     {
      "engine": "Google新闻RSS",
@@ -9739,7 +9739,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 305
+     "durationMs": 235
     }
    ]
   },
@@ -9758,17 +9758,17 @@
    "googleUrl": "https://news.google.com/rss/search?q=%E6%96%B0%E5%8D%8E%E7%A4%BE+%E9%80%80%E4%BC%91+%E4%BA%BA%E7%89%A9+when%3A7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
    "status": "no_match",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
-   "fetched": 17,
+   "fetched": 22,
    "fresh": 3,
    "matched": 0,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 10,
+   "older": 11,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 4175,
+   "durationMs": 3142,
    "topTitles": [],
    "attempts": [
     {
@@ -9785,23 +9785,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2450
+     "durationMs": 1524
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E6%96%B0%E5%8D%8E%E7%A4%BE+%E9%80%80%E4%BC%91+%E4%BA%BA%E7%89%A9&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt10080",
      "status": "no_match",
-     "fetched": 5,
+     "fetched": 10,
      "fresh": 1,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 1,
+     "older": 2,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 160
+     "durationMs": 115
     },
     {
      "engine": "Google新闻RSS",
@@ -9817,7 +9817,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 264
+     "durationMs": 202
     }
    ]
   },
@@ -9846,7 +9846,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2463,
+   "durationMs": 4811,
    "topTitles": [
     "浙江杭州:西湖迎新市集开启 荷桂跨季相逢串联烟火与共富"
    ],
@@ -9865,7 +9865,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2463
+     "durationMs": 4811
     }
    ]
   },
@@ -9894,7 +9894,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2479,
+   "durationMs": 3358,
    "topTitles": [
     "拱墅:勇当现代化国际大都市建设排头兵"
    ],
@@ -9913,7 +9913,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2479
+     "durationMs": 3358
     }
    ]
   },
@@ -9933,7 +9933,7 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 4,
+   "fresh": 5,
    "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
@@ -9942,9 +9942,9 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2725,
+   "durationMs": 1973,
    "topTitles": [
-    "宋词遇见烟火人间 2026杭州\"宋词之夜\"点亮宋韵之城"
+    "杭州一艺术空间开启全新展览 二十位艺术家以猫为媒连接艺术与领养"
    ],
    "attempts": [
     {
@@ -9952,7 +9952,7 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E6%9D%AD%E5%B7%9E+%E5%B1%95%E8%A7%88",
      "status": "ok",
      "fetched": 10,
-     "fresh": 4,
+     "fresh": 5,
      "matched": 1,
      "aiDropped": 0,
      "duplicate": 0,
@@ -9961,7 +9961,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2725
+     "durationMs": 1973
     }
    ]
   },
@@ -9981,16 +9981,16 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 5,
+   "fresh": 4,
    "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 4,
+   "older": 5,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 1,
    "error": "",
-   "durationMs": 4847,
+   "durationMs": 2781,
    "topTitles": [
     "浙江绍兴:水乡古镇里寻年俗风情"
    ],
@@ -10000,16 +10000,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E6%B5%99%E6%B1%9F+%E6%B0%91%E4%BF%97+%E6%B4%BB%E5%8A%A8",
      "status": "ok",
      "fetched": 10,
-     "fresh": 5,
+     "fresh": 4,
      "matched": 1,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 4,
+     "older": 5,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 1,
      "error": "",
-     "durationMs": 4847
+     "durationMs": 2781
     }
    ]
   },
@@ -10038,7 +10038,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2132,
+   "durationMs": 2150,
    "topTitles": [
     "\"中国黄酒之都\" 浙江绍兴:老中青三代比拼酿酒技艺",
     "浙江绍兴黄酒冬酿忙",
@@ -10059,7 +10059,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2132
+     "durationMs": 2150
     }
    ]
   }
@@ -10152,7 +10152,7 @@
    }
   ]
  },
- "scanDurationMs": 63744,
+ "scanDurationMs": 63603,
  "brandRuns": {
   "beidirui": {
    "counts": {
@@ -10163,7 +10163,7 @@
     "total": 15
    },
    "verdict": "本次 A 轨热点初筛新增 3 条线索入池待核；延续 12 条；另按当前时令生成 3 个 B 轨观察题眼（非新闻），先验证刚需再判断能否写成稿。",
-   "run": "14:33",
+   "run": "14:40",
    "itemIds": [
     "bd-suda-f1",
     "bd-xjtu-f1",
@@ -10452,7 +10452,7 @@
     "total": 13
    },
    "verdict": "本次自动初筛新增 2 条人物线索入池待核；延续 11 条；五切片仅作初判，双源由编辑核原文后判断。",
-   "run": "14:33",
+   "run": "14:40",
    "itemIds": [
     "xg-yang-dunyi",
     "live-xinguoshe-418ba006",
@@ -10576,7 +10576,7 @@
     "total": 26
    },
    "verdict": "本次自动初筛新增 5 条四类线索入池待核；延续 21 条；四类 / 吃食 / 外地仅作初判，是否可写由编辑复核。",
-   "run": "14:33",
+   "run": "14:40",
    "itemIds": [
     "city-liangzhu-market",
     "city-xixing-duck",
@@ -10707,7 +10707,7 @@
    "weekday": "周四",
    "status": "ok",
    "source": "auto_scan",
-   "generatedAt": "2026-12-31T14:33:03+08:00",
+   "generatedAt": "2026-12-31T14:40:46+08:00",
    "counts": {
     "beidirui": {
      "new": 3,
