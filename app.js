@@ -6,7 +6,7 @@
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const REPO_URL = 'https://github.com/uinton/sanxian-daily-radar';
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-  const GROUP_LABEL = { action: '今日卡位', reserve: '备选 / 待补', hold: '暂缓', drop: '归档' };
+  const GROUP_LABEL = { action: '优先线索', reserve: '备选 / 待补', hold: '暂缓', drop: '归档' };
   const GROUP_RANK = { action: 0, reserve: 1, hold: 2, drop: 3 };
   const ARCH_STATUS = { ok: '扫描正常', partial: '部分探针失败', failed: '扫描失败', missing: '未运行 / 无记录', archive: '参考站归档' };
   const PROBE_STATUS = { ok: '正常', empty: '无结果', filtered: '已过滤', no_match: '无命中', timeout: '超时', error: '失败' };
@@ -112,18 +112,6 @@
     const f = fallback || { color: '#1f6b63', dark: '#123f3a', soft: '#e2eee9' };
     return `--brand:${safeColor(b.color, f.color)};--brand-dark:${safeColor(b.dark, f.dark)};--brand-soft:${safeColor(b.soft, f.soft)}`;
   }
-  function actionLabel(brand) {
-    if (brand === 'xinguoshe') return '候选卡位';
-    if (brand === 'pianai') return '今日卡位';
-    if (brand === 'beidirui') return '成稿卡';
-    return '今日卡位';
-  }
-  function reserveLabel(brand) {
-    if (brand === 'xinguoshe') return '备选人物';
-    if (brand === 'beidirui') return '备选线索';
-    if (brand === 'pianai') return '备选';
-    return '备选 / 待补';
-  }
   function splitDate(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
     if (!m) return null;
@@ -158,8 +146,7 @@
     return c;
   }
   function tabLabel(brand, key) {
-    if (key === 'action') return brand === 'all' ? GROUP_LABEL.action : actionLabel(brand);
-    return GROUP_LABEL[key];
+    return GROUP_LABEL[key] || key;
   }
   function tabDefs(brand) { return ['action', 'reserve', 'hold', 'drop'].map(k => ({ key: k, label: tabLabel(brand, k) })); }
   function brandCategories(brand) {
@@ -183,7 +170,8 @@
     if (c.action > 0) return 'action';
     if (c.reserve > 0) return 'reserve';
     if (c.hold > 0) return 'hold';
-    return 'action';
+    if (c.drop > 0) return 'drop';
+    return 'reserve';
   }
   function sortItems(arr) {
     const a = defaultSort(arr);
@@ -248,11 +236,10 @@
   function renderChrome() {
     const p = splitDate(DATA.date) || { y: '', m: '', d: '', wd: DATA.weekday || '' };
     const counts = allCounts();
-    const actionTotal = counts.action;
     const histCount = archiveDays().filter(d => d.available).length;
     const sd = $('#sidebarDate');
     if (sd) {
-      sd.innerHTML = `<div class="sd-top"><div class="sd-day"><b>${esc(String(p.d).padStart(2, '0'))}</b><span>${esc(p.m)}月 · ${esc(p.wd)}<i>${esc(p.y)}</i></span></div></div><div class="sd-weather"><span>${esc(DATA.runLabel || '每日扫描')}</span><em>${esc(scanStatusText())}</em></div><p class="sd-summary"><span><b>${ORDER.length}</b> 个品牌</span><span><b>${ITEMS.length}</b> 条线索</span><span><b>${actionTotal}</b> 个今日卡位</span></p>`;
+      sd.innerHTML = `<div class="sd-top"><div class="sd-day"><b>${esc(String(p.d).padStart(2, '0'))}</b><span>${esc(p.m)}月 · ${esc(p.wd)}<i>${esc(p.y)}</i></span></div></div><div class="sd-weather"><span>${esc(DATA.runLabel || '每日扫描')}</span><em>${esc(scanStatusText())}</em></div><p class="sd-summary"><span><b>${ORDER.length}</b> 个品牌</span><span><b>${ITEMS.length}</b> 条线索</span><span><b>${counts.reserve}</b> 条待补</span></p>`;
     }
     const navAll = $('#navAllCount'); if (navAll) navAll.textContent = String(ITEMS.length);
     const navHist = $('#navHistCount'); if (navHist) { navHist.textContent = String(histCount); navHist.title = '最近 8 天中已有快照的天数'; }
@@ -270,7 +257,7 @@
     if (nav) {
       nav.innerHTML = ORDER.map(id => {
         const b = brandOf(id), c = countsByGroup(itemsForBrand(id));
-        return `<a class="nav-item brand-item" href="#/brand/${esc(id)}" data-nav="${esc(id)}" style="${brandStyle(id)}"><span class="nav-glyph" aria-hidden="true">${esc(b.mark || brandName(id).slice(0, 1))}</span><span class="nav-text"><strong>${esc(brandName(id))}</strong><small>${esc(b.tagline || '')}</small></span><span class="nav-count" title="共 ${c.total} 条线索 · ${esc(actionLabel(id))} ${c.action} 条">${c.total}</span></a>`;
+        return `<a class="nav-item brand-item" href="#/brand/${esc(id)}" data-nav="${esc(id)}" style="${brandStyle(id)}"><span class="nav-glyph" aria-hidden="true">${esc(b.mark || brandName(id).slice(0, 1))}</span><span class="nav-text"><strong>${esc(brandName(id))}</strong><small>${esc(b.tagline || '')}</small></span><span class="nav-count" title="共 ${c.total} 条线索 · 备选待补 ${c.reserve} 条">${c.total}</span></a>`;
       }).join('');
     }
     const mob = $('#mobileBrandNav');
@@ -294,7 +281,7 @@
     if (state.brand === 'xinguoshe') return {
       eyebrow: 'BRAND DESK · 新果社',
       title: '写人，不写年龄奇观',
-      lede: '先找人的具体动作，再谈意义；候选卡位不等于成稿，没有双源宁可只做备选。'
+      lede: '先找人的具体动作，再谈意义；没有双源宁可只做备选，不急着判断能不能写。'
     };
     return {
       eyebrow: 'BRAND DESK · 偏爱',
@@ -311,12 +298,16 @@
     return `<section class="brand-grid" aria-label="三个品牌今日扫描">${ORDER.map(id => {
       const b = brandOf(id), r = BRAND_RUNS[id] || {}, c = countsByGroup(itemsForBrand(id));
       const liveNew = r.newLive || 0;
+      const auto = r.newLive != null;
+      const stats = auto
+        ? [[liveNew, '今日新增'], [c.reserve, '备选 / 待补'], [c.total, '线索总数']]
+        : [[c.action, '优先线索'], [c.reserve, '备选 / 待补'], [c.total, '线索总数']];
       const runText = (liveNew ? `自动新增 ${liveNew} · ` : '') + (r.run || DATA.runAt || '07:30');
       const scan = scanStateOf(r);
-      return `<a class="brand-card" href="#/brand/${esc(id)}" style="${brandStyle(id)}" data-mark="${esc(b.mark || brandName(id).slice(0, 1))}" aria-label="进入${esc(brandName(id))}品牌台：${esc(actionLabel(id))} ${c.action} 条">
+      return `<a class="brand-card" href="#/brand/${esc(id)}" style="${brandStyle(id)}" data-mark="${esc(b.mark || brandName(id).slice(0, 1))}" aria-label="进入${esc(brandName(id))}品牌台：共 ${c.total} 条线索">
         <div class="brand-card-top"><div class="brand-id"><span class="brand-dot" aria-hidden="true"></span><div><strong>${esc(brandName(id))}</strong><small>${esc(b.english || id)}</small></div></div><span class="brand-arrow" aria-hidden="true">${ICON.arrow}</span></div>
         <div class="brand-call"><div class="brand-call-label">今日初筛 / SCAN</div><p>${esc(r.verdict || b.tagline || '')}</p></div>
-        <div class="brand-stats"><div class="bstat"><b>${c.action}</b><span>${esc(actionLabel(id))}</span></div><div class="bstat"><b>${c.reserve}</b><span>${esc(reserveLabel(id))}</span></div><div class="bstat"><b>${c.total}</b><span>线索总数</span></div></div>
+        <div class="brand-stats">${stats.map(([v, l]) => `<div class="bstat"><b>${v}</b><span>${esc(l)}</span></div>`).join('')}</div>
         <div class="brand-foot"><span class="scan-flag ${scan.on ? 'on' : ''}" title="${esc(r.verdict || '')}"><i></i>${esc(scan.label)}</span><span class="run" title="${esc(r.verdict || '')}">${esc(runText)}</span></div>
       </a>`;
     }).join('')}</section>`;
@@ -411,7 +402,7 @@
   function boardHTML() {
     const brandItems = itemsForBrand(state.brand);
     const c = countsByGroup(brandItems);
-    const tabs = tabDefs(state.brand).map(t => `<button class="tab ${state.status === t.key ? 'active' : ''}" type="button" role="tab" aria-selected="${state.status === t.key}" data-action="tab" data-status="${t.key}">${esc(t.label)}<b>${c[t.key] || 0}</b></button>`).join('');
+    const tabs = tabDefs(state.brand).filter(t => t.key !== 'action' || c.action > 0).map(t => `<button class="tab ${state.status === t.key ? 'active' : ''}" type="button" role="tab" aria-selected="${state.status === t.key}" data-action="tab" data-status="${t.key}">${esc(t.label)}<b>${c[t.key] || 0}</b></button>`).join('');
     const hint = state.brand === 'all'
       ? '每天按规则独立扫描；自动新增只进线索池，是否写、何时写由编辑另行判断。'
       : '自动新增只进线索池待核；其余为编辑研判基线，可随时切换状态。';
@@ -668,26 +659,25 @@
   function guideHTML() {
     const steps = [
       ['先看日期条', '每天 07:30 云端自动扫描；页面顶部保留当天最新 + 前 7 天，随时点开任意一天回看完整快照。'],
-      ['再看编辑研判', '编辑研判卡是参考站迁移的人工基线；自动扫描新增只进线索池，不会直接变成成稿。'],
+      ['再看编辑研判', '编辑研判卡是参考站迁移的人工基线；自动扫描新增只进线索池，是否写稿由编辑另行判断。'],
       ['点开看证据', '每条都给出：编辑判断、为什么是现在、角度与写法、来源链、证据闸门、下一步与风险。'],
       ['最后切换状态', '备选 / 待补是正在排队的线索池；暂缓写清为什么等；归档只留明确不做的题，默认隐藏。']
     ].map(([t, d], i) => `<div class="guide-step"><span class="num">${i + 1}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
     const legend = [
-      ['成稿卡', '倍迪瑞：编辑研判认为证据较齐的线索；是否写稿仍以原文与编辑复核为准。'],
-      ['候选卡位', '新果社：有潜力的备稿，但可能仍缺第二采写链；不能当已过审稿。'],
-      ['今日卡位', '偏爱：参考站迁移的人工研判样本；不是自动扫描的产出，也不代表今天必须发稿。'],
+      ['今日新增', '本次自动扫描新入池的线索；先放进备选 / 待补，等核原文。'],
+      ['优先线索', '编辑研判后认为值得优先跟进的线索；只在人工基线日出现，不等于已经成稿。'],
       ['备选 / 待补', '线索池：方向可跟，评分、来源、写法或时令至少一项未定。'],
       ['暂缓', '如“超级奶奶”类题：窗口、同题或写法冲突，先放着等条件变化。'],
       ['归档', '明确排除：过期、重复、入口不符或过不了闸门。'],
-      ['自动发现', '系统从检索索引新增的线索，只入线索池待核原文；不会自动成为成稿卡。'],
+      ['自动发现', '系统从检索索引新增的线索，只入线索池待核原文；不直接当作写稿任务。'],
       ['延续', '前一天的自动初筛线索带到今天，降级为待复核；不会沿用昨天的判断。']
     ].map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join('');
-    return `<p class="modal-lede">这张选题台不是“更多新闻”，而是把热点变成可执行的选题判断：什么能做、什么不能做、还缺什么。</p><div class="guide-steps">${steps}</div><h3 style="font-family:var(--font-display);font-size:19px;margin:0 0 8px">状态与标签的意思</h3><ul class="legend-list">${legend}</ul><div class="rule-box"><h3>三条底线</h3><p>1. 先核源，再判断：没有打开原文的条目只作线索，来源链接标为索引。<br>2. 只入线索池：自动初筛只进备选待补，不直接成为成稿卡。<br>3. 自动扫描不伪造成功：探针失败照实写失败，前一天候选降级为待复核。</p></div>`;
+    return `<p class="modal-lede">这张选题台不是“更多新闻”，而是把热点变成可执行的选题判断：什么能做、什么不能做、还缺什么。</p><div class="guide-steps">${steps}</div><h3 style="font-family:var(--font-display);font-size:19px;margin:0 0 8px">状态与标签的意思</h3><ul class="legend-list">${legend}</ul><div class="rule-box"><h3>三条底线</h3><p>1. 先核源，再判断：没有打开原文的条目只作线索，来源链接标为索引。<br>2. 只入线索池：自动初筛只进备选待补，是否写稿由编辑核原文后判断。<br>3. 自动扫描不伪造成功：探针失败照实写失败，前一天候选降级为待复核。</p></div>`;
   }
   function systemHTML() {
     const probes = Array.isArray(DATA.probes) ? DATA.probes : [];
     const failed = probes.filter(p => p.status === 'timeout' || p.status === 'error').length;
-    const cards = `<div class="sys-grid"><div class="sys-card"><span class="k">Schedule</span><b>每天 07:30</b><small>北京时间 · GitHub Actions 云端定时运行，不依赖你的电脑或浏览器</small></div><div class="sys-card"><span class="k">Latest</span><b>${esc(DATA.date || '—')} · ${esc(scanStatusText())}</b><small>${esc(DATA.runLabel || '')}${DATA.generatedAt ? ' · 写入 ' + esc(updateTime(DATA.generatedAt)) : ''}</small></div><div class="sys-card"><span class="k">Pipeline</span><b>360资讯 → 必应网页 / Google 新闻 RSS 兜底 → 规则匹配 → 去重</b><small>${probes.length ? `${probes.length} 个探针，${failed} 个失败；` : ''}结果先入线索池待核原文，不入成稿卡</small></div><div class="sys-card"><span class="k">Archive</span><b>最近 8 天</b><small>每天保留当天最新 + 前 7 天，按日独立快照；缺失日期如实留空，不补写</small></div></div>`;
+    const cards = `<div class="sys-grid"><div class="sys-card"><span class="k">Schedule</span><b>每天 07:30</b><small>北京时间 · GitHub Actions 云端定时运行，不依赖你的电脑或浏览器</small></div><div class="sys-card"><span class="k">Latest</span><b>${esc(DATA.date || '—')} · ${esc(scanStatusText())}</b><small>${esc(DATA.runLabel || '')}${DATA.generatedAt ? ' · 写入 ' + esc(updateTime(DATA.generatedAt)) : ''}</small></div><div class="sys-card"><span class="k">Pipeline</span><b>360资讯 → 必应网页 / Google 新闻 RSS 兜底 → 规则匹配 → 去重</b><small>${probes.length ? `${probes.length} 个探针，${failed} 个失败；` : ''}结果先入线索池待核原文，由编辑判断是否值得写</small></div><div class="sys-card"><span class="k">Archive</span><b>最近 8 天</b><small>每天保留当天最新 + 前 7 天，按日独立快照；缺失日期如实留空，不补写</small></div></div>`;
     let table = '';
     if (probes.length) {
       const rows = probes.map(p => {
@@ -701,7 +691,7 @@
       table = `<div class="brief-note" style="margin:0 0 16px">${esc(DATA.date || '今日')}展示的是人工基线（参考站复核后的判断与线索）。下一轮 07:30 自动扫描开始后，这里会显示每个探针的抓取、命中与失败日志；扫描结果只新增到线索池，不会覆盖人工判断。</div>`;
     }
     const links = `<div class="cloud-links"><a class="outline-btn" href="${REPO_URL}/actions" target="_blank" rel="noopener">查看云端运行记录 ${ICON.ext}</a><button class="outline-btn" type="button" data-action="copy" data-copy="${esc(REPO_URL)}">${ICON.copy}复制云端仓库地址</button></div>`;
-    const foot = `<p class="fine-print">每天北京时间 07:30 由 GitHub Actions 抓取公开索引并写出当天快照；打开本页时会带缓存校验拉取最新一期和前 7 天归档，所以链接始终展示最新可用的内容。云端调度可能有几分钟延迟；未运行、失败或缺失的日期会如实显示，不补写、不拿旧内容代填。昨日自动初筛线索会在新的一天降级为“延续备选 · 待复核”，只入线索池，不替你判断成稿。</p>`;
+    const foot = `<p class="fine-print">每天北京时间 07:30 由 GitHub Actions 抓取公开索引并写出当天快照；打开本页时会带缓存校验拉取最新一期和前 7 天归档，所以链接始终展示最新可用的内容。云端调度可能有几分钟延迟；未运行、失败或缺失的日期会如实显示，不补写、不拿旧内容代填。昨日自动初筛线索会在新的一天降级为“延续备选 · 待复核”，只入线索池，是否写、何时写由编辑另行判断。</p>`;
     return `<p class="modal-lede">更新不靠你打开页面，也不靠你的电脑开机。云端每天 07:30 自动完成：抓取 → 规则匹配 → 去重 → 入线索池 → 写快照。每天按同一套账号规则独立扫描，不判断今天是不是发稿日；这里能看到它最近一次运行与每个探针的结果。</p>${cards}${table}${links}${foot}`;
   }
   const MODAL_META = {

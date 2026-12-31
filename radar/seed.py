@@ -612,7 +612,7 @@ def _city_items(day: str) -> list[dict]:
             verdict="编辑研判可写，作为吃食卡进入建议：它赢在工序清楚、时令准确、可核来源足够；写法上要克制美食抒情，把重点放在“晾、熬、浸、翻、吹”的动作上。",
             whyNow=[
                 "冬至过后，西兴古镇酱鸭陆续上市，时令正对。",
-                "杭州主场、风物、吃食：承担吃食卡位，但仍要与其他稿错开同题。",
+                "杭州主场、风物、吃食：承担吃食稿位，但仍要与其他稿错开同题。",
                 "有明确工序与家庭记忆，不是泛泛“冬日美食推荐”。",
             ],
             facts=[
@@ -778,7 +778,7 @@ def _city_items(day: str) -> list[dict]:
                 firstSeen=day, lastChecked=day, isNew=False,
                 dek=f"{city} · {cats[cat]} · {note or '基线备选条目'}。",
                 tags=tags,
-                verdict="基线备选池线索，尚未完成核源 / 采访，不能当成稿卡直接用。先判断是否值得进采访池，再补细节。",
+                verdict="基线备选池线索，尚未完成核源 / 采访，不能直接当写稿任务用。先判断是否值得进采访池，再补细节。",
                 whyNow=["基线备选池条目；等待核源或现场采访，未进入本期三张卡。"],
                 facts=[{"label": "城市", "value": city}, {"label": "类别", "value": cats[cat]}, {"label": "基线备注", "value": note or "未标注"}],
                 angle={"lead": f"{city}的这条{cats[cat]}线索，成稿前还要回答两个问题：它新告诉读者什么，以及第二条可核来源在哪里。", "headlines": [], "structure": [], "avoid": ["池中条目只保留线索方向，不虚构事实与引语。"]},
