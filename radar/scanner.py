@@ -1,4 +1,4 @@
-"""每日自动扫描：用公开新闻检索发现新线索，做 AI 剔除与账号初筛。
+"""每日自动扫描：用公开新闻检索发现新线索，按账号规则做入口初筛与去重。
 
 重要边界：自动扫描只读标题、摘要与来源链接，不把检索索引当成已核原文。
 发现的条目一律进入“自动发现 · 待核源”，不会冒充成稿卡，也不会补写抓取失败。
@@ -704,7 +704,7 @@ def make_live_item(brand: str, raw: dict, probe: dict, now: datetime, score_mode
         )
         rule_fact = f"A轨 · {signal_label}；{industry_label} × {pain_label}；来源分组：{source_group}"
         rule_section = {"title": "倍迪瑞规则 · 双轨初判（2026-12-30）", "items": [
-            f"探针归属：{source_group}；查询词：{probe['query']}；AI 剔除与入口初筛通过。",
+            f"探针归属：{source_group}；查询词：{probe['query']}；入口初筛通过。",
             f"A 轨初判：{signal_label}；业态：{industry_label}；痛点：{pain_label}。",
             f"常规切法（不讲）：{classification.get('conventional', '')}",
             f"反差方向（先核事实）：{contrast}",
@@ -763,7 +763,6 @@ def make_live_item(brand: str, raw: dict, probe: dict, now: datetime, score_mode
         "avoid": ["不得把检索标题当事实直接改写。", "不得编造摘要中没有的人物、数字或引语。"],
     }
     gates_payload = [
-        {"label": "AI 剔除", "state": "pass", "note": "标题与摘要未命中 AI 词表。"},
         {"label": "入口筛选", "state": "pass", "note": "通过账号关键词初筛，不等于内容质量通过。"},
         {"label": "原文与证据", "state": "pending", "note": "尚未打开原文；事实、日期、对象与来源等级均待核。"},
     ]
@@ -784,7 +783,6 @@ def make_live_item(brand: str, raw: dict, probe: dict, now: datetime, score_mode
             ],
         }
         gates_payload = [
-            {"label": "AI 剔除", "state": "pass", "note": "标题与摘要未命中 AI 词表。"},
             {"label": "入口筛选", "state": "pass", "note": "通过 B 端业态 + 空间问题 + A 轨动作初筛；不等于能成稿。"},
             {"label": "双轨时点", "state": "pending", "note": "核这条是否真有新动作 / 新事实 / 可用时点；旧闻与常规切法不讲。"},
             {"label": "刚需与原文", "state": "pending", "note": "打开原文，或用微信搜一搜 / 问一问验证真实刚需；补第二独立来源。"},
@@ -811,7 +809,7 @@ def make_live_item(brand: str, raw: dict, probe: dict, now: datetime, score_mode
         "score": breakdown["score"],
         "scoreModel": score_model + "（自动初筛）",
         "scoreBreakdown": breakdown["scoreBreakdown"],
-        "verdict": f"自动扫描在「{probe['label']}」探针中发现这条{brand_name}线索，已通过 AI 剔除与入口初筛；{verdict_tail} 未打开原文、未核事实，只作为线索入池，不可直接写成稿。",
+        "verdict": f"自动扫描在「{probe['label']}」探针中发现这条{brand_name}线索，已通过入口初筛；{verdict_tail} 未打开原文、未核事实，只作为线索入池，不可直接写成稿。",
         "tags": tags,
         "origin": "live",
         "firstSeen": now.strftime("%Y-%m-%d"),
@@ -831,7 +829,6 @@ def make_live_item(brand: str, raw: dict, probe: dict, now: datetime, score_mode
             {"title": "自动初筛通过依据", "items": [
                 f"探针：{probe['label']}（查询词：{probe['query']}）。",
                 f"来源分组：{source_group}。",
-                f"AI 剔除：通过（标题与摘要未命中 AI 词表）。",
                 f"时效：{age_label}；初筛仅看索引元数据。",
             ]},
             rule_section,

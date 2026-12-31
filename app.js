@@ -648,7 +648,7 @@
       const scan = scanStateOf(r);
       return `<div class="brief-brand" style="${brandStyle(id)}"><div class="brief-brand-head"><span class="brand-dot"></span><strong>${esc(brandName(id))}</strong><span class="scan-flag ${scan.on ? 'on' : ''}"><i></i>${esc(scan.label)}</span></div><p>${esc(r.verdict || b.tagline || '')}</p><p class="small">${esc((r.brief && r.brief.ruleNote) || '人工基线研判；每日自动扫描开启后，将按账号规则独立给出初筛。')}</p></div>`;
     }).join('');
-    return top + brands + `<div class="brief-note">${esc(SITE.truthPolicy || '抓取失败不补写；未打开原文的条目标“待核原件”。')} ${esc(SITE.aiPolicy || 'AI 相关条目在入库前剔除。')}</div><div style="margin-top:14px"><button class="outline-btn" type="button" data-action="copy" data-copy="${esc(briefPlainText())}">${ICON.copy}复制文字版简报</button></div>`;
+    return top + brands + `<div class="brief-note">${esc(SITE.truthPolicy || '抓取失败不补写；未打开原文的条目标“待核原件”。')}</div><div style="margin-top:14px"><button class="outline-btn" type="button" data-action="copy" data-copy="${esc(briefPlainText())}">${ICON.copy}复制文字版简报</button></div>`;
   }
   function archiveHTML() {
     const days = archiveDays();
@@ -682,27 +682,27 @@
       ['自动发现', '系统从检索索引新增的线索，只入线索池待核原文；不会自动成为成稿卡。'],
       ['延续', '前一天的自动初筛线索带到今天，降级为待复核；不会沿用昨天的判断。']
     ].map(([k, v]) => `<li><b>${k}</b><span>${v}</span></li>`).join('');
-    return `<p class="modal-lede">这张选题台不是“更多新闻”，而是把热点变成可执行的选题判断：什么能做、什么不能做、还缺什么。</p><div class="guide-steps">${steps}</div><h3 style="font-family:var(--font-display);font-size:19px;margin:0 0 8px">状态与标签的意思</h3><ul class="legend-list">${legend}</ul><div class="rule-box"><h3>三条底线</h3><p>1. 先核源，再判断：没有打开原文的条目只作线索，来源链接标为索引。<br>2. AI 相关在入库前剔除，不进入候选、历史摘要或计数。<br>3. 自动扫描不伪造成功：探针失败照实写失败，前一天候选降级为待复核。</p></div>`;
+    return `<p class="modal-lede">这张选题台不是“更多新闻”，而是把热点变成可执行的选题判断：什么能做、什么不能做、还缺什么。</p><div class="guide-steps">${steps}</div><h3 style="font-family:var(--font-display);font-size:19px;margin:0 0 8px">状态与标签的意思</h3><ul class="legend-list">${legend}</ul><div class="rule-box"><h3>三条底线</h3><p>1. 先核源，再判断：没有打开原文的条目只作线索，来源链接标为索引。<br>2. 只入线索池：自动初筛只进备选待补，不直接成为成稿卡。<br>3. 自动扫描不伪造成功：探针失败照实写失败，前一天候选降级为待复核。</p></div>`;
   }
   function systemHTML() {
     const probes = Array.isArray(DATA.probes) ? DATA.probes : [];
     const failed = probes.filter(p => p.status === 'timeout' || p.status === 'error').length;
-    const cards = `<div class="sys-grid"><div class="sys-card"><span class="k">Schedule</span><b>每天 07:30</b><small>北京时间 · GitHub Actions 云端定时运行，不依赖你的电脑或浏览器</small></div><div class="sys-card"><span class="k">Latest</span><b>${esc(DATA.date || '—')} · ${esc(scanStatusText())}</b><small>${esc(DATA.runLabel || '')}${DATA.generatedAt ? ' · 写入 ' + esc(updateTime(DATA.generatedAt)) : ''}</small></div><div class="sys-card"><span class="k">Pipeline</span><b>360资讯 → 必应网页 / Google 新闻 RSS 兜底 → 规则匹配 → AI 剔除 → 去重</b><small>${probes.length ? `${probes.length} 个探针，${failed} 个失败；` : ''}结果先入线索池待核原文，不入成稿卡</small></div><div class="sys-card"><span class="k">AI Policy</span><b>入库前剔除</b><small>人工智能、大模型、机器人、算力、AI 应用等关键词命中即不进候选</small></div></div>`;
+    const cards = `<div class="sys-grid"><div class="sys-card"><span class="k">Schedule</span><b>每天 07:30</b><small>北京时间 · GitHub Actions 云端定时运行，不依赖你的电脑或浏览器</small></div><div class="sys-card"><span class="k">Latest</span><b>${esc(DATA.date || '—')} · ${esc(scanStatusText())}</b><small>${esc(DATA.runLabel || '')}${DATA.generatedAt ? ' · 写入 ' + esc(updateTime(DATA.generatedAt)) : ''}</small></div><div class="sys-card"><span class="k">Pipeline</span><b>360资讯 → 必应网页 / Google 新闻 RSS 兜底 → 规则匹配 → 去重</b><small>${probes.length ? `${probes.length} 个探针，${failed} 个失败；` : ''}结果先入线索池待核原文，不入成稿卡</small></div><div class="sys-card"><span class="k">Archive</span><b>最近 8 天</b><small>每天保留当天最新 + 前 7 天，按日独立快照；缺失日期如实留空，不补写</small></div></div>`;
     let table = '';
     if (probes.length) {
       const rows = probes.map(p => {
         const st = PROBE_STATUS[p.status] || p.status || '—';
         const bad = p.status === 'timeout' || p.status === 'error';
         const zero = !bad && (p.fetched || 0) === 0;
-        return `<tr class="${bad ? 'failed' : ''}"><td>${esc(brandName(p.brand))}</td><td>${esc(p.label || p.query || '')}${p.error ? `<span class="probe-error">${esc(p.error)}</span>` : ''}</td><td><span class="probe-status ${bad ? 'err' : (zero ? 'zero' : '')}">${esc(st)}</span></td><td>${p.fetched == null ? '—' : p.fetched}</td><td>${p.aiDropped == null ? '—' : p.aiDropped}</td><td>${p.matched == null ? '—' : p.matched}</td><td>${p.durationMs == null ? '—' : Math.round(p.durationMs / 100) / 10 + 's'}</td></tr>`;
+        return `<tr class="${bad ? 'failed' : ''}"><td>${esc(brandName(p.brand))}</td><td>${esc(p.label || p.query || '')}${p.error ? `<span class="probe-error">${esc(p.error)}</span>` : ''}</td><td><span class="probe-status ${bad ? 'err' : (zero ? 'zero' : '')}">${esc(st)}</span></td><td>${p.fetched == null ? '—' : p.fetched}</td><td>${p.matched == null ? '—' : p.matched}</td><td>${p.durationMs == null ? '—' : Math.round(p.durationMs / 100) / 10 + 's'}</td></tr>`;
       }).join('');
-      table = `<h3 style="font-family:var(--font-display);font-size:19px;margin:4px 0 0">逐探针日志</h3><div class="probe-wrap"><table class="probe-table"><thead><tr><th>品牌</th><th>检索式 / 探针</th><th>状态</th><th>抓取</th><th>AI 剔除</th><th>命中</th><th>用时</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      table = `<h3 style="font-family:var(--font-display);font-size:19px;margin:4px 0 0">逐探针日志</h3><div class="probe-wrap"><table class="probe-table"><thead><tr><th>品牌</th><th>检索式 / 探针</th><th>状态</th><th>抓取</th><th>命中</th><th>用时</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     } else {
-      table = `<div class="brief-note" style="margin:0 0 16px">${esc(DATA.date || '今日')}展示的是人工基线（参考站复核后的判断与线索）。下一轮 07:30 自动扫描开始后，这里会显示每个探针的抓取、剔除与失败日志；扫描结果只新增到线索池，不会覆盖人工判断。</div>`;
+      table = `<div class="brief-note" style="margin:0 0 16px">${esc(DATA.date || '今日')}展示的是人工基线（参考站复核后的判断与线索）。下一轮 07:30 自动扫描开始后，这里会显示每个探针的抓取、命中与失败日志；扫描结果只新增到线索池，不会覆盖人工判断。</div>`;
     }
     const links = `<div class="cloud-links"><a class="outline-btn" href="${REPO_URL}/actions" target="_blank" rel="noopener">查看云端运行记录 ${ICON.ext}</a><button class="outline-btn" type="button" data-action="copy" data-copy="${esc(REPO_URL)}">${ICON.copy}复制云端仓库地址</button></div>`;
     const foot = `<p class="fine-print">每天北京时间 07:30 由 GitHub Actions 抓取公开索引并写出当天快照；打开本页时会带缓存校验拉取最新一期和前 7 天归档，所以链接始终展示最新可用的内容。云端调度可能有几分钟延迟；未运行、失败或缺失的日期会如实显示，不补写、不拿旧内容代填。昨日自动初筛线索会在新的一天降级为“延续备选 · 待复核”，只入线索池，不替你判断成稿。</p>`;
-    return `<p class="modal-lede">更新不靠你打开页面，也不靠你的电脑开机。云端每天 07:30 自动完成：抓取 → 规则过滤 AI → 去重 → 入线索池 → 写快照。每天按同一套账号规则独立扫描，不判断今天是不是发稿日；这里能看到它最近一次运行与每个探针的结果。</p>${cards}${table}${links}${foot}`;
+    return `<p class="modal-lede">更新不靠你打开页面，也不靠你的电脑开机。云端每天 07:30 自动完成：抓取 → 规则匹配 → 去重 → 入线索池 → 写快照。每天按同一套账号规则独立扫描，不判断今天是不是发稿日；这里能看到它最近一次运行与每个探针的结果。</p>${cards}${table}${links}${foot}`;
   }
   const MODAL_META = {
     brief: { eyebrow: '今日扫描简报 / DAILY BRIEF', title: '一页看完今天扫到了什么', builder: briefHTML },

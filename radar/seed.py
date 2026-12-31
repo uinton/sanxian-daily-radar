@@ -812,11 +812,11 @@ def build_history(day: str) -> list[dict]:
         ds = cur.isoformat()
         rec = next((x for x in DHIST if x.get("d") == ds), None)
         if ds == day and rec:
-            out.append({"date": ds, "weekday": _weekday_cn(cur), "status": "ok", "source": "reference_baseline", "generatedAt": "2026-12-29T15:55:00+08:00", "summaries": {"beidirui": rec.get("bd", []), "xinguoshe": rec.get("xg", []), "pianai": rec.get("city", [])}, "note": "参考站基线 + 工作台补齐研判；AI 条目已剔除"})
+            out.append({"date": ds, "weekday": _weekday_cn(cur), "status": "ok", "source": "reference_baseline", "generatedAt": "2026-12-29T15:55:00+08:00", "summaries": {"beidirui": rec.get("bd", []), "xinguoshe": rec.get("xg", []), "pianai": rec.get("city", [])}, "note": "参考站基线 + 工作台补齐研判"})
         elif ds in HISTORY_GAPS:
             out.append({"date": ds, "weekday": _weekday_cn(cur), "status": "missing", "source": "automation_log", "generatedAt": None, "summaries": {k: ["自动化任务 07:30 触发但执行失败，未产出记录；不补写、不伪造。"] for k in BRAND_ORDER}, "note": HISTORY_GAPS[ds]})
         elif rec:
-            out.append({"date": ds, "weekday": _weekday_cn(cur), "status": "archive", "source": "reference_archive", "generatedAt": None, "back": bool(rec.get("back")), "summaries": {"beidirui": rec.get("bd", []), "xinguoshe": rec.get("xg", []), "pianai": rec.get("city", [])}, "note": "参考站历史摘要迁移，已剔除 AI 栏目；无当日明细，不计入新增数"})
+            out.append({"date": ds, "weekday": _weekday_cn(cur), "status": "archive", "source": "reference_archive", "generatedAt": None, "back": bool(rec.get("back")), "summaries": {"beidirui": rec.get("bd", []), "xinguoshe": rec.get("xg", []), "pianai": rec.get("city", [])}, "note": "参考站历史摘要迁移；无当日明细，不计入新增数"})
         else:
             out.append({"date": ds, "weekday": _weekday_cn(cur), "status": "missing", "source": "archive_gap", "generatedAt": None, "summaries": {k: ["无可用历史记录；不补写。"] for k in BRAND_ORDER}, "note": "无可用历史记录；不补写。"})
         cur -= timedelta(days=1)
