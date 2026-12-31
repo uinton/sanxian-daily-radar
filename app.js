@@ -2,14 +2,13 @@
 (function () {
   'use strict';
 
-  const DATA = window.RADAR_DATA;
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
-  const APP_DIR = '/Users/tiankun-mba/Library/Application Support/SanxianRadar';
+  const REPO_URL = 'https://github.com/uinton/sanxian-daily-radar';
   const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
   const GROUP_LABEL = { action: '今日卡位', reserve: '备选 / 待补', hold: '暂缓', drop: '归档' };
   const GROUP_RANK = { action: 0, reserve: 1, hold: 2, drop: 3 };
-  const ARCH_STATUS = { ok: '扫描正常', partial: '部分探针失败', failed: '扫描失败', missing: '未运行', archive: '参考站归档' };
+  const ARCH_STATUS = { ok: '扫描正常', partial: '部分探针失败', failed: '扫描失败', missing: '未运行 / 无记录', archive: '参考站归档' };
   const PROBE_STATUS = { ok: '正常', empty: '无结果', filtered: '已过滤', no_match: '无命中', timeout: '超时', error: '失败' };
   const ICON = {
     search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>',
@@ -22,13 +21,78 @@
   };
 
   /* ------------------------------ 数据与状态 ------------------------------ */
-  const OK = !!(DATA && Array.isArray(DATA.items));
-  const ITEMS = OK ? DATA.items : [];
-  const BRANDS = (OK && DATA.brands) || {};
-  const ORDER = (OK && Array.isArray(DATA.order) && DATA.order.length) ? DATA.order : ['beidirui', 'xinguoshe', 'pianai'];
-  const BRAND_RUNS = (OK && DATA.brandRuns) || {};
-  const HISTORY = (OK && Array.isArray(DATA.history)) ? DATA.history : [];
-  const SITE = (OK && DATA.site) || {};
+  let ARCHIVE = window.RADAR_ARCHIVE || { meta: null, snapshots: {} };
+  let ARCHIVE_META = ARCHIVE.meta || null;
+  let TODAY_DATA = window.RADAR_DATA || null;
+  let DATA = null;
+  let OK = false;
+  let ITEMS = [];
+  let BRANDS = {};
+  let ORDER = ['beidirui', 'xinguoshe', 'pianai'];
+  let BRAND_RUNS = {};
+  let HISTORY = [];
+  let SITE = {};
+
+  function applyData(rec) {
+    DATA = rec || {};
+    OK = !!(DATA && Array.isArray(DATA.items));
+    ITEMS = OK ? DATA.items : [];
+    BRANDS = (OK && DATA.brands) || {};
+    ORDER = (OK && Array.isArray(DATA.order) && DATA.order.length) ? DATA.order : ['beidirui', 'xinguoshe', 'pianai'];
+    BRAND_RUNS = (OK && DATA.brandRuns) || {};
+    HISTORY = (OK && Array.isArray(DATA.history)) ? DATA.history : [];
+    SITE = (OK && DATA.site) || {};
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function beijingToday() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      return (TODAY_DATA && TODAY_DATA.date) || '';
+    }
+  }
+  function shiftIso(iso, delta) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return '';
+    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + delta));
+    return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+  }
+  function requestedDate() {
+    const m = /^\d{4}-\d{2}-\d{2}$/.exec(new URLSearchParams(location.search).get('date') || '');
+    return m ? m[0] : '';
+  }
+  function manifestEntry(dateStr) {
+    const days = (ARCHIVE_META && Array.isArray(ARCHIVE_META.days)) ? ARCHIVE_META.days : [];
+    return days.find(d => d && d.date === dateStr) || null;
+  }
+  function archiveDays() {
+    const today = beijingToday();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) return [];
+    return Array.from({ length: 8 }, (_, offset) => {
+      const dateStr = shiftIso(today, -offset);
+      const m = manifestEntry(dateStr);
+      if (m && m.available) return Object.assign({}, m, { date: dateStr, weekday: m.weekday || weekdayOf(dateStr), available: true });
+      const embedded = ARCHIVE && ARCHIVE.snapshots && Object.prototype.hasOwnProperty.call(ARCHIVE.snapshots, dateStr) ? ARCHIVE.snapshots[dateStr] : null;
+      if (embedded && (Array.isArray(embedded.items) || embedded.lines)) {
+        const runs = embedded.brandRuns || {};
+        const lines = {};
+        ORDER.forEach(b => { lines[b] = (embedded.lines && embedded.lines[b]) || (runs[b] && runs[b].verdict) || ''; });
+        return { date: dateStr, weekday: embedded.weekday || weekdayOf(dateStr), available: true, status: embedded.status || 'ok', generatedAt: embedded.generatedAt, total: Array.isArray(embedded.items) ? embedded.items.length : (embedded.total || 0), lines, counts: embedded.counts || {}, newLive: embedded.newLive || {} };
+      }
+      if (OK && DATA && DATA.date === dateStr) {
+        const lines = {};
+        ORDER.forEach(b => { lines[b] = (BRAND_RUNS[b] && BRAND_RUNS[b].verdict) || ''; });
+        return { date: dateStr, weekday: weekdayOf(dateStr), available: true, status: DATA.status || 'ok', generatedAt: DATA.generatedAt, total: ITEMS.length, lines, counts: {}, newLive: {} };
+      }
+      return { date: dateStr, weekday: weekdayOf(dateStr), available: false, status: 'missing', total: 0, lines: {}, counts: {}, newLive: {} };
+    });
+  }
+  function isHistoricalView() { return !!(OK && DATA && DATA.date && beijingToday() && DATA.date < beijingToday()); }
+  function currentBrandHash() {
+    return (state.brand && state.brand !== 'all' && BRANDS[state.brand]) ? '#/brand/' + encodeURIComponent(state.brand) : '#/';
+  }
+  function dayHref(dateStr) { return '?date=' + encodeURIComponent(dateStr) + currentBrandHash(); }
+  function latestDate() { return (TODAY_DATA && TODAY_DATA.date) || (ARCHIVE_META && ARCHIVE_META.latestDate) || (OK && DATA && DATA.date) || ''; }
 
   const state = {
     brand: 'all', status: 'action', category: 'all', q: '', sort: 'default',
@@ -185,13 +249,13 @@
     const p = splitDate(DATA.date) || { y: '', m: '', d: '', wd: DATA.weekday || '' };
     const counts = allCounts();
     const actionTotal = counts.action;
-    const histCount = HISTORY.length;
+    const histCount = archiveDays().filter(d => d.available).length;
     const sd = $('#sidebarDate');
     if (sd) {
       sd.innerHTML = `<div class="sd-top"><div class="sd-day"><b>${esc(String(p.d).padStart(2, '0'))}</b><span>${esc(p.m)}月 · ${esc(p.wd)}<i>${esc(p.y)}</i></span></div></div><div class="sd-weather"><span>${esc(DATA.runLabel || '每日扫描')}</span><em>${esc(scanStatusText())}</em></div><p class="sd-summary"><span><b>${ORDER.length}</b> 个品牌</span><span><b>${ITEMS.length}</b> 条线索</span><span><b>${actionTotal}</b> 个今日卡位</span></p>`;
     }
     const navAll = $('#navAllCount'); if (navAll) navAll.textContent = String(ITEMS.length);
-    const navHist = $('#navHistCount'); if (navHist) navHist.textContent = String(histCount);
+    const navHist = $('#navHistCount'); if (navHist) { navHist.textContent = String(histCount); navHist.title = '最近 8 天中已有快照的天数'; }
     $$('.nav-item[data-nav]').forEach(el => el.classList.toggle('active', el.dataset.nav === state.brand));
     const chip = $('#scanChip'), chipText = $('#scanChipText');
     if (chip) { const d = chip.querySelector('.pulse-dot'); if (d) d.className = 'pulse-dot ' + dotClass(); }
@@ -360,16 +424,44 @@
       <div id="boardGrid" class="item-grid"></div>
     </section>`;
   }
+  function archiveBarHTML() {
+    const days = archiveDays();
+    if (!days.length) return '';
+    const today = beijingToday();
+    const latest = latestDate();
+    const req = requestedDate();
+    const active = DATA.date;
+    const hist = isHistoricalView();
+    const todayReady = !!(days[0] && days[0].available);
+    const missingReq = !!(req && req !== active);
+    const pill = d => {
+      const short = d.date === today ? '今天' : mmdd(d.date);
+      if (!d.available) {
+        return `<span class="day-pill is-off" title="${esc(d.date)} 尚无快照 · 未运行或缺失"><b>${esc(short)}</b><small>${esc(d.weekday || '')}</small></span>`;
+      }
+      return `<a class="day-pill ${d.date === active ? 'is-active' : ''} ${d.date === today ? 'is-today' : ''}" href="${esc(dayHref(d.date))}" aria-current="${d.date === active ? 'page' : 'false'}" title="查看 ${esc(d.date)} 当天的完整快照"><b>${esc(short)}</b><small>${esc(d.weekday || '')}</small></a>`;
+    };
+    const latestLink = (latest && latest !== active) ? `<a class="day-strip-now" href="${esc(dayHref(latest))}">回最新一期 ${esc(mmdd(latest))} ${ICON.arrow}</a>` : '';
+    let note = '';
+    if (missingReq) {
+      note = `<div class="archive-banner warn"><span>没有找到 ${esc(req)} 的快照，当前展示的是 ${esc(fullDate(active))}。</span><a href="${esc(dayHref(latest))}">看最新一期</a></div>`;
+    } else if (hist && latest && active !== latest) {
+      note = `<div class="archive-banner"><span>正在回看 ${esc(fullDate(active))} 的历史快照；最新一期是 ${esc(fullDate(latest))}。</span><a href="${esc(dayHref(latest))}">回到最新</a></div>`;
+    } else if (!todayReady) {
+      note = `<div class="archive-banner warn"><span>${esc(mmdd(today))} 今日扫描尚未生成，当前展示最新一期 ${esc(fullDate(latest))}。</span><a href="#/system">看运行状态</a></div>`;
+    }
+    return `<nav class="day-strip" aria-label="最近 8 天快照"><div class="day-strip-label"><span>近 8 天</span><small>每天 07:30 云端自动扫描</small></div><div class="day-strip-days">${days.map(pill).join('')}</div><div class="day-strip-side"><span class="day-strip-hint">当天最新 + 前 7 天</span>${latestLink}</div></nav>${note}`;
+  }
   function renderApp() {
     const app = $('#app');
     if (!app) return;
     if (!OK) {
-      app.innerHTML = `<div class="error-card"><h2>还没有可展示的选题数据</h2><p>页面找不到 <code>window.RADAR_DATA</code>。这通常是因为 <code>data/snapshot.js</code> 尚未生成。</p><p>在项目目录运行 <code>python3 scripts/update.py</code>（或 <code>python3 scripts/update.py --bootstrap</code> 重置人工基线），然后刷新本页。</p></div>`;
+      app.innerHTML = `<div class="error-card"><h2>还没有可展示的选题数据</h2><p>页面暂时找不到可用的快照。请稍后刷新一次；如果云端自动任务刚在运行，通常几分钟内会出现新一期。</p></div>`;
       return;
     }
     renderChrome();
     renderNavs();
-    app.innerHTML = pageHeadHTML() + (state.brand === 'all' ? brandGridHTML() : brandNoteHTML(state.brand) + brandScanDeskHTML(state.brand)) + boardHTML();
+    app.innerHTML = pageHeadHTML() + archiveBarHTML() + (state.brand === 'all' ? brandGridHTML() : brandNoteHTML(state.brand) + brandScanDeskHTML(state.brand)) + boardHTML();
     renderGridOnly();
     state.appRendered = true;
   }
@@ -559,18 +651,23 @@
     return top + brands + `<div class="brief-note">${esc(SITE.truthPolicy || '抓取失败不补写；未打开原文的条目标“待核原件”。')} ${esc(SITE.aiPolicy || 'AI 相关条目在入库前剔除。')}</div><div style="margin-top:14px"><button class="outline-btn" type="button" data-action="copy" data-copy="${esc(briefPlainText())}">${ICON.copy}复制文字版简报</button></div>`;
   }
   function archiveHTML() {
-    const rows = HISTORY.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-    if (!rows.length) return '<div class="empty-state"><div class="empty-mark">' + ICON.empty + '</div><h3>还没有历史归档</h3><p>第一轮自动扫描完成后，这里会按天留下摘要与运行状态。</p></div>';
-    return `<p class="modal-lede">从近到远，每天只留一段可回看的编辑记录。自动扫描新增只算入池线索，不算成稿；失败与缺失也照实留痕。</p><div class="archive-list">${rows.map(h => {
-      const st = ARCH_STATUS[h.status] || '已记录';
-      const src = h.source === 'auto_scan' ? '自动扫描' : (h.source === 'reference_archive' ? '参考站历史' : (h.source === 'reference_missing' ? '缺失记录' : (h.source === 'reference_baseline' ? '人工基线' : '基线记录')));
-      const sums = ORDER.filter(id => h.summaries && Array.isArray(h.summaries[id]) && h.summaries[id].length).map(id => `<li><span class="archive-brand" style="${brandStyle(id)}">${esc(brandName(id))}</span><span>${esc((h.summaries[id] || []).join(' '))}</span></li>`).join('');
-      return `<article class="archive-item"><div class="archive-head"><span class="archive-date">${esc(fullDate(h.date) || h.date)}</span><span class="archive-weekday">${esc(h.weekday || weekdayOf(h.date))}</span><span class="archive-weekday">· ${esc(src)}</span><span class="arch-status ${esc(h.status || '')}">${esc(st)}</span></div>${sums ? `<ul class="archive-sums">${sums}</ul>` : ''}${h.note ? `<p class="archive-note">${esc(h.note)}</p>` : ''}</article>`;
+    const days = archiveDays();
+    if (!days.length) return '<div class="empty-state"><div class="empty-mark">' + ICON.empty + '</div><h3>还没有历史归档</h3><p>第一轮云端扫描完成后，这里会按天留下快照与摘要。</p></div>';
+    const today = beijingToday();
+    const readyCount = days.filter(d => d.available).length;
+    return `<p class="modal-lede">每天 07:30（北京时间）在云端自动扫描，保留<strong> 当天最新 + 前 7 天 </strong>。点任意一天，就打开那一天的完整选题台快照；未运行、失败或缺失的日期如实标记，不补写、不拿其他日期的内容代填。</p><div class="archive-meta"><span>当前窗口 ${esc(days[days.length - 1].date)} → ${esc(days[0].date)}</span><span>已有完整快照 <b>${readyCount}/8</b> 天</span></div><div class="archive-list">${days.map(d => {
+      const st = ARCH_STATUS[d.status] || '已记录';
+      const tag = d.date === DATA.date ? '<span class="archive-today">当前查看</span>' : (d.date === today ? '<span class="archive-today">今天</span>' : '');
+      if (!d.available) {
+        return `<article class="archive-item archive-missing"><div class="archive-head"><span class="archive-date">${esc(fullDate(d.date) || d.date)}</span><span class="archive-weekday">${esc(d.weekday || weekdayOf(d.date))}</span>${tag}<span class="arch-status missing">${esc(st)}</span></div><p class="archive-note">当天没有生成快照，系统不会拿其他日期的内容补写。等当天 07:30 云端任务跑完后，这里会出现完整快照。</p></article>`;
+      }
+      const sums = ORDER.filter(id => d.lines && d.lines[id]).map(id => `<li><span class="archive-brand" style="${brandStyle(id)}">${esc(brandName(id))}</span><span>${esc(d.lines[id])}</span></li>`).join('');
+      return `<a class="archive-item archive-link ${d.date === DATA.date ? 'is-current' : ''}" href="${esc(dayHref(d.date))}"><div class="archive-head"><span class="archive-date">${esc(fullDate(d.date) || d.date)}</span><span class="archive-weekday">${esc(d.weekday || weekdayOf(d.date))}</span>${tag}<span class="arch-status ${esc(d.status || '')}">${esc(st)}</span></div>${sums ? `<ul class="archive-sums">${sums}</ul>` : ''}<span class="archive-jump">打开 ${esc(mmdd(d.date))} 完整快照 ${ICON.arrow}</span></a>`;
     }).join('')}</div>`;
   }
   function guideHTML() {
     const steps = [
-      ['先看今日扫描', '三个品牌卡各给一句本次自动初筛结论；只表线索状态，不判断今天是不是发稿日。'],
+      ['先看日期条', '每天 07:30 云端自动扫描；页面顶部保留当天最新 + 前 7 天，随时点开任意一天回看完整快照。'],
       ['再看编辑研判', '编辑研判卡是参考站迁移的人工基线；自动扫描新增只进线索池，不会直接变成成稿。'],
       ['点开看证据', '每条都给出：编辑判断、为什么是现在、角度与写法、来源链、证据闸门、下一步与风险。'],
       ['最后切换状态', '备选 / 待补是正在排队的线索池；暂缓写清为什么等；归档只留明确不做的题，默认隐藏。']
@@ -590,7 +687,7 @@
   function systemHTML() {
     const probes = Array.isArray(DATA.probes) ? DATA.probes : [];
     const failed = probes.filter(p => p.status === 'timeout' || p.status === 'error').length;
-    const cards = `<div class="sys-grid"><div class="sys-card"><span class="k">Schedule</span><b>每天 07:30</b><small>北京时间 · 本机 launchd 定时任务，不依赖浏览器打开</small></div><div class="sys-card"><span class="k">Latest</span><b>${esc(DATA.date || '—')} · ${esc(scanStatusText())}</b><small>${esc(DATA.runLabel || '')}${DATA.generatedAt ? ' · 写入 ' + esc(updateTime(DATA.generatedAt)) : ''}</small></div><div class="sys-card"><span class="k">Pipeline</span><b>360资讯 → 必应网页兜底 → 规则匹配 → AI 剔除 → 去重</b><small>${probes.length ? `${probes.length} 个探针，${failed} 个失败；` : ''}结果先入线索池待核原文，不入成稿卡</small></div><div class="sys-card"><span class="k">AI Policy</span><b>入库前剔除</b><small>人工智能、大模型、机器人、算力、AI 应用等关键词命中即不进候选</small></div></div>`;
+    const cards = `<div class="sys-grid"><div class="sys-card"><span class="k">Schedule</span><b>每天 07:30</b><small>北京时间 · GitHub Actions 云端定时运行，不依赖你的电脑或浏览器</small></div><div class="sys-card"><span class="k">Latest</span><b>${esc(DATA.date || '—')} · ${esc(scanStatusText())}</b><small>${esc(DATA.runLabel || '')}${DATA.generatedAt ? ' · 写入 ' + esc(updateTime(DATA.generatedAt)) : ''}</small></div><div class="sys-card"><span class="k">Pipeline</span><b>360资讯 → 必应网页 / Google 新闻 RSS 兜底 → 规则匹配 → AI 剔除 → 去重</b><small>${probes.length ? `${probes.length} 个探针，${failed} 个失败；` : ''}结果先入线索池待核原文，不入成稿卡</small></div><div class="sys-card"><span class="k">AI Policy</span><b>入库前剔除</b><small>人工智能、大模型、机器人、算力、AI 应用等关键词命中即不进候选</small></div></div>`;
     let table = '';
     if (probes.length) {
       const rows = probes.map(p => {
@@ -603,18 +700,15 @@
     } else {
       table = `<div class="brief-note" style="margin:0 0 16px">${esc(DATA.date || '今日')}展示的是人工基线（参考站复核后的判断与线索）。下一轮 07:30 自动扫描开始后，这里会显示每个探针的抓取、剔除与失败日志；扫描结果只新增到线索池，不会覆盖人工判断。</div>`;
     }
-    const scanCmd = `cd "${APP_DIR}" && python3 scripts/update.py`;
-    const serveCmd = `cd "${APP_DIR}" && python3 scripts/serve.py 8765`;
-    const checkCmd = `launchctl print gui/$(id -u)/com.sanxian.radar.daily | head -n 24`;
-    const cmd = (label, text) => `<div class="cmd-label">${label}</div><div class="cmd-box"><code>${esc(text)}</code><button class="copy-btn" type="button" data-action="copy" data-copy="${esc(text)}">${ICON.copy}复制</button></div>`;
-    const foot = `<p class="fine-print">自动任务只新增线索，不替你判断成稿：昨日自动初筛线索会在新的一天降级为“延续备选 · 待复核”。如果 Mac 在 07:30 睡眠或关机，launchd 会在下次唤醒或开机后补跑（取决于系统电源状态）；日志在 <code style="font-family:var(--font-mono);font-size:10.5px">~/Library/Logs/sanxian-radar/</code>。</p>`;
-    return `<p class="modal-lede">更新不靠你打开页面。本机有一个 07:30 的定时任务：抓取 → 规则过滤 AI → 去重 → 入线索池 → 写快照。每天按同一套账号规则独立扫描，不判断今天是不是发稿日；这里能看到它最近一次运行与每个探针的结果。</p>${cards}${table}${cmd('手动立刻扫描一次（终端）', scanCmd)}${cmd('查看定时任务状态', checkCmd)}${cmd('重新启动本地页面（若已关闭）', serveCmd)}${foot}`;
+    const links = `<div class="cloud-links"><a class="outline-btn" href="${REPO_URL}/actions" target="_blank" rel="noopener">查看云端运行记录 ${ICON.ext}</a><button class="outline-btn" type="button" data-action="copy" data-copy="${esc(REPO_URL)}">${ICON.copy}复制云端仓库地址</button></div>`;
+    const foot = `<p class="fine-print">每天北京时间 07:30 由 GitHub Actions 抓取公开索引并写出当天快照；打开本页时会带缓存校验拉取最新一期和前 7 天归档，所以链接始终展示最新可用的内容。云端调度可能有几分钟延迟；未运行、失败或缺失的日期会如实显示，不补写、不拿旧内容代填。昨日自动初筛线索会在新的一天降级为“延续备选 · 待复核”，只入线索池，不替你判断成稿。</p>`;
+    return `<p class="modal-lede">更新不靠你打开页面，也不靠你的电脑开机。云端每天 07:30 自动完成：抓取 → 规则过滤 AI → 去重 → 入线索池 → 写快照。每天按同一套账号规则独立扫描，不判断今天是不是发稿日；这里能看到它最近一次运行与每个探针的结果。</p>${cards}${table}${links}${foot}`;
   }
   const MODAL_META = {
     brief: { eyebrow: '今日扫描简报 / DAILY BRIEF', title: '一页看完今天扫到了什么', builder: briefHTML },
-    archive: { eyebrow: '历史归档 / ARCHIVE', title: '每天的扫描，都留痕', builder: archiveHTML },
+    archive: { eyebrow: '历史归档 / ARCHIVE', title: '最近 8 天，都留痕可查', builder: archiveHTML },
     guide: { eyebrow: '使用说明 / FIELD GUIDE', title: '怎么用这张选题台', builder: guideHTML },
-    system: { eyebrow: '扫描与自动化 / AUTOMATION', title: '每天 07:30，自己更新', builder: systemHTML }
+    system: { eyebrow: '扫描与自动化 / AUTOMATION', title: '每天 07:30，云端自己更新', builder: systemHTML }
   };
   function openModal(kind) {
     const meta = MODAL_META[kind]; if (!meta || !OK) return;
@@ -767,8 +861,58 @@
   }
 
   /* ------------------------------ 启动 ------------------------------ */
-  function boot() {
+  async function fetchJSON(url) {
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  }
+  async function hydrate() {
+    // 先用嵌入的最新快照秒开；再从云端无缓存校验，拉到更新就原地换新。
+    applyData(window.RADAR_DATA || {});
+    if (!window.fetch || location.protocol === 'file:') return;
+    const stamp = Date.now();
+    const [index, manifest] = await Promise.all([
+      fetchJSON('data/index.json?v=' + stamp),
+      fetchJSON('data/manifest.json?v=' + stamp)
+    ]);
+    if (manifest && Array.isArray(manifest.days)) {
+      ARCHIVE_META = manifest;
+      ARCHIVE.meta = manifest;
+    } else if (index && index.generatedAt) {
+      ARCHIVE_META = { schemaVersion: 1, windowDays: 8, latestDate: index.date, updatedAt: index.generatedAt, days: [] };
+      ARCHIVE.meta = ARCHIVE_META;
+    }
+    const latestId = (manifest && manifest.latestDate) || (index && index.latestDate) || '';
+    let latestRec = null;
+    if (latestId) latestRec = await fetchJSON('data/days/' + latestId + '.json?v=' + stamp);
+    if (!latestRec && index) {
+      // index.json 本身可能包含完整快照（兼容测试环境）；否则回退 snapshot.json
+      latestRec = Array.isArray(index.items) ? index : null;
+    }
+    if (!latestRec) latestRec = await fetchJSON('data/snapshot.json?v=' + stamp);
+    if (latestRec && Array.isArray(latestRec.items)) TODAY_DATA = latestRec;
+    else TODAY_DATA = window.RADAR_DATA || window.RADAR_SNAPSHOT || null;
+    let rec = TODAY_DATA;
+    const req = requestedDate();
+    if (req && (!rec || req !== rec.date)) {
+      const entry = manifestEntry(req);
+      const canTry = !manifestEntry(req) || entry.available;
+      if (canTry) {
+        const hist = await fetchJSON('data/days/' + req + '.json?v=' + stamp);
+        if (hist && Array.isArray(hist.items)) {
+          rec = hist;
+          if (ARCHIVE && ARCHIVE.snapshots) ARCHIVE.snapshots[req] = hist;
+        }
+      }
+    }
+    if (rec) applyData(rec);
+    // 若 manifest 显示今天已有快照、但快照拉取失败，则保留嵌入快照，不假装成功。
+  }
+  async function boot() {
     bindEvents();
+    try { await hydrate(); } catch (e) { /* 网络异常时保留嵌入快照 */ }
     if (!OK) { renderApp(); return; }
     renderChrome();
     renderNavs();

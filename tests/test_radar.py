@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import copy
 import json
+import re
+import tempfile
 import unittest
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from radar.scanner import (
     SH,
@@ -19,13 +22,14 @@ from radar.scanner import (
     match_city,
     match_city_scope,
     match_xg,
+    parse_bing_rss,
     parse_so_news,
     scan_all,
     seasonal_angles,
 )
 from radar.config import BRANDS
 from radar.seed import build_seed
-from radar.store import MAX_NEW_PER_BRAND, build_brand_brief, build_brand_runs, integrate_scan
+from radar.store import MAX_NEW_PER_BRAND, build_brand_brief, build_brand_runs, integrate_scan, write_record
 
 
 NOW = datetime(2026, 12, 29, 20, 0, tzinfo=SH)
@@ -198,6 +202,57 @@ class ScannerTests(unittest.TestCase):
         self.assertEqual(scan["probes"][0]["duplicate"], 1)
         self.assertEqual(len(scan["items"]), 1)
 
+    def test_google_news_rss_parser_strips_source_suffix(self) -> None:
+        xml = (
+            '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+            '<item><title>75岁钟老师带出6支银发模特队 - 新华社</title>'
+            '<link>https://news.google.com/rss/articles/abc</link>'
+            '<description>测试摘要</description>'
+            '<pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>'
+            '<source url="https://www.news.cn/">新华社</source></item>'
+            '</channel></rss>'
+        ).encode("utf-8")
+        rows = parse_bing_rss(xml)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["title"], "75岁钟老师带出6支银发模特队")
+
+    def test_scan_falls_back_to_google_news_rss_when_so_and_bing_empty(self) -> None:
+        rss = (
+            '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>'
+            '<item><title>75岁钟老师带出6支银发模特队 - 新华社</title>'
+            '<link>https://example.com/g/20261228/1.html</link>'
+            '<description>退休教师组建银发模特队</description>'
+            '<pubDate>Mon, 28 Dec 2026 08:00:00 GMT</pubDate>'
+            '<source url="https://www.news.cn/">新华社</source></item>'
+            '</channel></rss>'
+        ).encode("utf-8")
+        calls: list[str] = []
+
+        def fake_fetch(req: str, timeout: float = 10.0):
+            calls.append(req)
+            if "news.so.com" in req:
+                return 200, "<html><body>暂无结果</body></html>", ""
+            if "bing.com" in req:
+                return 200, "<html><body></body></html>", ""
+            if "news.google.com" in req:
+                return 200, rss, ""
+            return 404, "", "not found"
+
+        scan = scan_all(
+            brand_queries={"xinguoshe": [{"id": "xg-t", "label": "test", "q": "退休 人物", "maxAgeDays": 7}]},
+            now=NOW,
+            fetch_fn=fake_fetch,
+            pause=0,
+        )
+        probe = scan["probes"][0]
+        engines = [a["engine"] for a in probe["attempts"]]
+        self.assertEqual(engines, ["360资讯", "必应网页", "Google新闻RSS"])
+        self.assertEqual(probe["status"], "ok")
+        self.assertEqual(probe["matched"], 1)
+        self.assertEqual(len(scan["items"]), 1)
+        self.assertEqual(scan["items"][0]["title"], "75岁钟老师带出6支银发模特队")
+        self.assertTrue(any("news.google.com" in c for c in calls))
+
 
 def _live_item(item_id: str, brand: str = "beidirui", title: str = "测试线索", url: str = "", score: int = 60) -> dict:
     return {
@@ -345,6 +400,49 @@ class IntegrationTests(unittest.TestCase):
         blob = json.dumps(seed["items"], ensure_ascii=False)
         for word in ("周三", "周二", "周六", "发稿日", "pushWindow"):
             self.assertNotIn(word, blob)
+
+    def test_archive_keeps_latest_plus_seven_days_and_marks_missing_days(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            # 先写入窗口外的旧日，验证后续写入会自动清理超过 8 天的日快照。
+            old = build_seed()
+            old["date"] = "2026-12-20"
+            old["generatedAt"] = "2026-12-20T07:35:00+08:00"
+            write_record(old, root)
+            for day, status in [("2026-12-29", "ok"), ("2026-12-30", "partial"), ("2027-01-05", "ok")]:
+                rec = build_seed()
+                rec["date"] = day
+                rec["generatedAt"] = f"{day}T07:35:00+08:00"
+                rec["status"] = status
+                write_record(rec, root)
+            manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["schemaVersion"], 1)
+            self.assertEqual(manifest["windowDays"], 8)
+            self.assertEqual(manifest["today"], "2027-01-05")
+            self.assertEqual(manifest["latestDate"], "2027-01-05")
+            self.assertEqual([d["date"] for d in manifest["days"]], [
+                "2027-01-05", "2027-01-04", "2027-01-03", "2027-01-02",
+                "2027-01-01", "2026-12-31", "2026-12-30", "2026-12-29",
+            ])
+            by_date = {d["date"]: d for d in manifest["days"]}
+            self.assertTrue(by_date["2027-01-05"]["available"])
+            self.assertTrue(by_date["2026-12-30"]["available"])
+            self.assertTrue(by_date["2026-12-29"]["available"])
+            self.assertFalse(by_date["2027-01-02"]["available"])
+            self.assertEqual(by_date["2027-01-02"]["status"], "missing")
+            self.assertEqual(by_date["2026-12-30"]["status"], "partial")
+            self.assertIn("beidirui", by_date["2027-01-05"]["lines"])
+            self.assertFalse((root / "days" / "2026-12-20.json").exists())
+            self.assertFalse((root / "days" / "2027-01-02.json").exists())
+            archive_js = (root / "archive.js").read_text(encoding="utf-8")
+            m = re.search(r"window\.RADAR_ARCHIVE = (\{.*?\});\n", archive_js, re.S)
+            self.assertIsNotNone(m)
+            archive = json.loads(m.group(1))
+            self.assertEqual(archive["meta"]["windowDays"], 8)
+            self.assertEqual(set(archive["snapshots"].keys()), {"2026-12-29", "2026-12-30", "2027-01-05"})
+            self.assertNotIn("items", archive["snapshots"]["2027-01-05"])
+            self.assertIn("beidirui", archive["snapshots"]["2027-01-05"]["lines"])
+            self.assertLess((root / "archive.js").stat().st_size, 120_000)
 
 
 if __name__ == "__main__":

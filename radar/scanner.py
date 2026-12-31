@@ -4,7 +4,7 @@
 发现的条目一律进入“自动发现 · 待核源”，不会冒充成稿卡，也不会补写抓取失败。
 
 抓取策略：优先用 360 资讯的按时间排序结果；若该探针没有可用命中，再用必应网页
-检索兜底。两个入口都是公开索引，不依赖单一来源，也不把搜索摘要当成原文。
+和 Google 新闻 RSS 兜底。这些入口都是公开索引，不依赖单一来源，也不把搜索摘要当成原文。
 """
 
 from __future__ import annotations
@@ -34,6 +34,7 @@ except Exception:  # pragma: no cover
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
 SO_NEWS = "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q={q}"
 BING_WEB = "https://www.bing.com/search?q={q}&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt{mins}"
+GOOGLE_NEWS = "https://news.google.com/rss/search?q={q}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
 # 兼容旧调用方与排查脚本；当前扫描不再依赖必应新闻 RSS。
 BING_NEWS = "https://www.bing.com/news/search?q={q}&format=RSS&mkt=zh-CN&setlang=zh-Hans"
 TRACKING = ("utm_", "spm", "from=", "scene=", "vd_source", "share_token", "tt_", "fbclid", "gclid")
@@ -167,6 +168,9 @@ def parse_bing_rss(xml_bytes: bytes) -> list[dict]:
             if tag in ("Source", "News:Source", "source"):
                 source = strip_html(ch.text or "")
                 break
+        # Google 新闻 RSS 的标题常带 " - 媒体名" 后缀；剥掉后只留新闻标题。
+        if source and title.endswith(" - " + source):
+            title = title[: -(len(source) + 3)].strip()
         out.append({
             "title": title,
             "summary": desc[:700],
@@ -862,7 +866,7 @@ def scan_all(
     fetch_fn: Callable[[str, float], tuple[int | None, bytes, str]] | None = None,
     sleep_fn: Callable[[float], None] | None = None,
 ) -> dict:
-    """逐个探针抓取公开新闻索引；360资讯优先，必应网页兜底；失败只记状态。"""
+    """逐个探针抓取公开新闻索引；360资讯优先，必应网页 / Google 新闻 RSS 兜底；失败只记状态。"""
     now = (now or datetime.now(SH)).astimezone(SH)
     fetcher = fetch_fn or fetch
     sleeper = sleep_fn or time.sleep
@@ -883,12 +887,15 @@ def scan_all(
             encoded = urllib.parse.quote_plus(query)
             primary_url = SO_NEWS.format(q=encoded)
             fallback_url = BING_WEB.format(q=encoded, mins=max(1440, int(qmax * 1440)))
+            google_url = GOOGLE_NEWS.format(
+                q=urllib.parse.quote_plus(f"{query} when:{max(1, qmax)}d")
+            )
             t0 = time.time()
             probe: dict[str, Any] = {
                 "brand": b, "id": qid, "label": label, "query": query, "maxAgeDays": qmax,
                 "scope": qd.get("scope", ""), "sourceGroup": qd.get("sourceGroup", label),
                 "signal": qd.get("signal", ""), "track": qd.get("track", "A"),
-                "url": primary_url, "fallbackUrl": fallback_url,
+                "url": primary_url, "fallbackUrl": fallback_url, "googleUrl": google_url,
                 "status": "ok", "engine": "", "fetched": 0, "fresh": 0, "matched": 0,
                 "aiDropped": 0, "duplicate": 0, "older": 0, "unknown": 0,
                 "unknownSkipped": 0, "scopeDropped": 0, "error": "", "durationMs": 0,
@@ -998,6 +1005,10 @@ def scan_all(
                 if pause and fetch_fn is None:
                     sleeper(pause)
                 run_engine("必应网页", fallback_url, parse_bing_web)
+            if not accepted:
+                if pause and fetch_fn is None:
+                    sleeper(pause)
+                run_engine("Google新闻RSS", google_url, lambda body, _now: parse_bing_rss(body))
 
             attempts = probe["attempts"]
             errors = [f"{a['engine']}: {a['error']}" for a in attempts if a["error"]]

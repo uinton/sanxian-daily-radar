@@ -11,7 +11,7 @@ import json
 import os
 import re
 from copy import deepcopy
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -25,10 +25,13 @@ DATA_DIR = ROOT / "data"
 DAYS_DIR = DATA_DIR / "days"
 INDEX_JSON = DATA_DIR / "index.json"
 SNAPSHOT_JS = DATA_DIR / "snapshot.js"
+MANIFEST_JSON = DATA_DIR / "manifest.json"
+ARCHIVE_JS = DATA_DIR / "archive.js"
 
 # 日报是滚动工作台，不把历史线索无限带入今日。
 CARRY_WINDOW_DAYS = 3      # 只延续最近 3 天内首次入库的条目
 MAX_NEW_PER_BRAND = 6      # 每个品牌单日自动新增上限
+ARCHIVE_DAYS = 8           # 当天（最新）+ 前 7 天
 
 
 def _now(now: datetime | None = None) -> datetime:
@@ -54,6 +57,94 @@ def atomic_write(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
+def _archive_day_entry(rec: dict) -> dict:
+    """某一天在云归档清单里的轻量索引；不携带正文，只用于日期条和回看列表。"""
+    runs = rec.get("brandRuns") or {}
+    return {
+        "date": rec["date"],
+        "weekday": rec.get("weekday") or _weekday_cn(date.fromisoformat(rec["date"])),
+        "available": True,
+        "status": rec.get("status", "ok"),
+        "generatedAt": rec.get("generatedAt"),
+        "runAt": rec.get("runAt"),
+        "total": len(rec.get("items") or []),
+        "counts": {b: (runs.get(b) or {}).get("counts", {}) for b in BRAND_ORDER},
+        "newLive": {b: (runs.get(b) or {}).get("newLive", 0) for b in BRAND_ORDER},
+        "lines": {b: (runs.get(b) or {}).get("verdict", "") for b in BRAND_ORDER},
+    }
+
+
+def _write_archive(data_dir: Path, anchor: date, latest: dict) -> None:
+    """写 manifest.json 与 archive.js（当天 + 前 7 天）。
+
+    - 每日快照各自独立保存在 days/YYYY-MM-DD.json，查看某天只加载那一天的完整数据；
+    - 缺失 / 失败的日期如实标记，不补写、不拿今天的条目冒充过去；
+    - archive.js 是离线 / 首屏回退，页面打开时还会带 cache-busting 拉取最新 JSON。
+    """
+    days_dir = data_dir / "days"
+    window = [(anchor - timedelta(days=offset)).isoformat() for offset in range(ARCHIVE_DAYS)]
+    manifest_days: list[dict] = []
+    snapshots: dict[str, dict] = {}
+    for day in window:
+        path = days_dir / f"{day}.json"
+        rec = None
+        if path.exists():
+            try:
+                candidate = json.loads(path.read_text(encoding="utf-8"))
+                if candidate.get("date") == day and isinstance(candidate.get("items"), list):
+                    rec = candidate
+            except Exception:
+                rec = None
+        if rec is None:
+            manifest_days.append({
+                "date": day,
+                "weekday": _weekday_cn(date.fromisoformat(day)),
+                "available": False,
+                "status": "missing",
+                "total": 0,
+                "counts": {},
+                "newLive": {},
+                "lines": {},
+            })
+            continue
+        entry = _archive_day_entry(rec)
+        manifest_days.append(entry)
+        # archive.js 只做轻量回退（摘要字段）；完整快照始终按天放在 days/*.json，
+        # 历史回看只按需拉取那一天，避免首屏回退文件随天数膨胀。
+        snapshots[day] = {
+            key: entry[key]
+            for key in ("date", "weekday", "status", "generatedAt", "total", "lines", "counts", "newLive")
+            if key in entry
+        }
+    meta = {
+        "schemaVersion": 1,
+        "windowDays": ARCHIVE_DAYS,
+        "today": anchor.isoformat(),
+        "latestDate": latest.get("date"),
+        "updatedAt": latest.get("generatedAt"),
+        "runAt": latest.get("runAt"),
+        "days": manifest_days,
+    }
+    atomic_write(data_dir / "manifest.json", json.dumps(meta, ensure_ascii=False, indent=1) + "\n")
+    bundle = {"meta": meta, "snapshots": snapshots}
+    js = (
+        "/* 自动生成，请勿手改。含最近 8 天的轻量回退摘要；完整快照按天存放，实时访问按需拉取。 */\n"
+        "window.RADAR_ARCHIVE = "
+        + json.dumps(bundle, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        + ";\nwindow.RADAR_ARCHIVE_UPDATED_AT = "
+        + json.dumps(meta.get("updatedAt"))
+        + ";\n"
+    )
+    atomic_write(data_dir / "archive.js", js)
+    keep = set(window)
+    for old in days_dir.glob("????-??-??.json"):
+        if old.stem not in keep:
+            try:
+                old.unlink()
+            except OSError:
+                pass
+
+
 def write_record(record: dict, data_dir: Path | str = DATA_DIR) -> None:
     data_dir = Path(data_dir)
     days_dir = data_dir / "days"
@@ -65,6 +156,7 @@ def write_record(record: dict, data_dir: Path | str = DATA_DIR) -> None:
     atomic_write(data_dir / "index.json", json.dumps(index, ensure_ascii=False, indent=1) + "\n")
     js = "/* 自动生成，请勿手改。由 scripts/update.py 写入。 */\nwindow.RADAR_DATA = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\nwindow.RADAR_UPDATED_AT = " + json.dumps(index.get("generatedAt")) + ";\n"
     atomic_write(data_dir / "snapshot.js", js)
+    _write_archive(data_dir, date.fromisoformat(day), index)
 
 
 def load_record(data_dir: Path | str = DATA_DIR) -> dict | None:
