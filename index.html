@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20261F">
+  <meta name="description" content="三线 · 每日选题雷达：为新果社、倍迪瑞和偏爱做的每日热点扫描与选题分析。自动更新，AI 内容入库前剔除。">
+  <title>三线 · 每日选题雷达</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%2320261F'/%3E%3Cpath d='M9 32c8-11 20-2 30-15' stroke='%23E46B44' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M9 39c9-8 18-1 30-11' stroke='%23E8C783' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='35' cy='14' r='4' fill='%23F8F2E5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="侧边导航">
+      <div class="sidebar-head">
+        <a class="lockup" href="#/" aria-label="三线 · 每日选题雷达 首页">
+          <svg class="lockup-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="13" fill="#F7F0E3"/>
+            <path d="M9 32c8-11 20-2 30-15" stroke="#C84B2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M9 39c9-8 18-1 30-11" stroke="#2A6D64" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="35" cy="14" r="4" fill="#C99A3B"/>
+          </svg>
+          <span class="lockup-text">
+            <strong>三线</strong>
+            <small>每日选题雷达</small>
+          </span>
+        </a>
+        <button class="icon-btn sidebar-close" type="button" data-action="close-sidebar" aria-label="关闭导航">×</button>
+      </div>
+
+      <div class="sidebar-date" id="sidebarDate" aria-live="polite"></div>
+
+      <nav class="side-nav" aria-label="品牌与工具">
+        <div class="nav-label">选题台</div>
+        <a class="nav-item" href="#/" data-nav="all">
+          <span class="nav-glyph nav-glyph-all" aria-hidden="true">线</span>
+          <span class="nav-text"><strong>全部雷达</strong><small>三个品牌，一屏看完</small></span>
+          <span class="nav-count" id="navAllCount">0</span>
+        </a>
+        <div class="brand-nav" id="brandNav"></div>
+
+        <div class="nav-label nav-label-gap">档案与工具</div>
+        <button class="nav-item nav-button" type="button" data-action="archive">
+          <span class="nav-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6"/></svg>
+          </span>
+          <span class="nav-text"><strong>历史归档</strong><small>每天的扫描留痕</small></span>
+          <span class="nav-count" id="navHistCount">0</span>
+        </button>
+        <button class="nav-item nav-button" type="button" data-action="guide">
+          <span class="nav-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.7 2.3c-.8.4-1.2 1-1.2 1.8M12 17h.01"/></svg>
+          </span>
+          <span class="nav-text"><strong>使用说明</strong><small>先看结论，再核证据</small></span>
+        </button>
+        <button class="nav-item nav-button" type="button" data-action="system">
+          <span class="nav-glyph" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 4v4h-4M6 20v-4h4"/></svg>
+          </span>
+          <span class="nav-text"><strong>扫描与自动化</strong><small>探针日志与更新方式</small></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="auto-pill"><span class="pulse-dot" aria-hidden="true"></span><span>每日 07:30 自动扫描</span></div>
+        <p>不依赖你打开页面。只留三线，AI 内容入库前剔除。</p>
+        <div class="sidebar-meta"><span>LOCAL · 127.0.0.1</span><span id="sidebarVer">v1.0</span></div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" data-action="close-sidebar"></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" type="button" data-action="open-sidebar" aria-label="打开导航">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          </button>
+          <div class="crumb"><span>选题台</span><i>/</i><strong id="crumbCurrent">全部雷达</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="scan-chip" id="scanChip"><span class="pulse-dot" aria-hidden="true"></span><span id="scanChipText">正在读取数据</span></span>
+          <span class="date-chip" id="topDate"></span>
+          <button class="text-btn" type="button" data-action="guide">怎么用</button>
+          <button class="solid-btn" type="button" data-action="brief">
+            <span>今日扫描简报</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <nav class="mobile-brandnav" id="mobileBrandNav" aria-label="品牌快速切换"></nav>
+
+      <main id="main" class="main" tabindex="-1">
+        <div id="app" aria-live="polite">
+          <div class="loading-card">
+            <span class="loader"></span>
+            <p>正在整理今天的选题台…</p>
+          </div>
+        </div>
+        <footer class="page-foot">
+          <p><strong>三线 · 每日选题雷达</strong>　三个账号，一张选题台。先核源，再判断；拿不准的，明确标出缺口。</p>
+          <p class="foot-small">自动扫描结果只做线索初筛，不替代原文核对与编辑终审。AI 相关条目在入库前剔除，不进入候选、历史摘要或计数。</p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="drawer-scrim" id="drawerScrim" data-action="close-drawer"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-eyebrow">选题档案 / TOPIC DOSSIER</span>
+      <button class="icon-btn drawer-close" type="button" data-action="close-drawer" aria-label="关闭选题档案">×</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="modalEyebrow">三线 · 选题台</span>
+          <h2 id="modalTitle">标题</h2>
+        </div>
+        <button class="icon-btn" type="button" data-action="close-modal" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这个页面需要启用 JavaScript 才能展示每日选题数据。数据快照位于 <code>data/index.json</code>。</div>
+  </noscript>
+
+  <script src="data/snapshot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

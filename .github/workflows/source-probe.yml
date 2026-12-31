@@ -1,0 +1,46 @@
+name: source-probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check public news endpoints from the runner
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse, time, re
+          UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"
+          q = "餐饮 油烟 整治"
+          enc = urllib.parse.quote_plus(q)
+          tests = [
+              ("360-news", f"https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q={enc}"),
+              ("360-news-plain", f"https://news.so.com/ns?q={enc}"),
+              ("bing-web", f"https://www.bing.com/search?q={enc}&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt5760"),
+              ("bing-rss", f"https://www.bing.com/news/search?q={enc}&format=RSS&mkt=zh-CN&setlang=zh-Hans"),
+              ("google-rss", f"https://news.google.com/rss/search?q={enc}+when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"),
+              ("baidu-news", f"https://www.baidu.com/s?tn=news&rtt=1&bsst=1&cl=2&wd={enc}"),
+              ("sogou-news", f"https://news.sogou.com/news?query={enc}&sort=1"),
+          ]
+          for name, url in tests:
+              t = time.time()
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      b = r.read(2_000_000)
+                      txt = b.decode("utf-8", "ignore")
+                      cap = bool(re.search(r"验证码|安全验证|访问异常|人机验证|verify|captcha", txt[:6000], re.I))
+                      print(f"{name}: HTTP {r.status} bytes={len(b)} captcha={cap} time={time.time()-t:.1f}s final={r.geturl()[:100]}")
+                      print("  ", re.sub(r"<[^>]+>", " ", txt[:280]).replace("\n", " ")[:180])
+              except Exception as e:
+                  print(f"{name}: ERR {type(e).__name__}: {e} time={time.time()-t:.1f}s")
+              time.sleep(1.5)
+          PY
