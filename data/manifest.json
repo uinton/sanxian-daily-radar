@@ -3,17 +3,17 @@
  "windowDays": 8,
  "today": "2026-12-31",
  "latestDate": "2026-12-31",
- "updatedAt": "2026-12-31T09:49:41+08:00",
- "runAt": "2026-12-31 09:49",
+ "updatedAt": "2026-12-31T14:27:22+08:00",
+ "runAt": "2026-12-31 14:27",
  "days": [
   {
    "date": "2026-12-31",
    "weekday": "周四",
    "available": true,
    "status": "ok",
-   "generatedAt": "2026-12-31T09:49:41+08:00",
-   "runAt": "2026-12-31 09:49",
-   "total": 52,
+   "generatedAt": "2026-12-31T14:27:22+08:00",
+   "runAt": "2026-12-31 14:27",
+   "total": 53,
    "counts": {
     "beidirui": {
      "action": 0,
@@ -24,10 +24,10 @@
     },
     "xinguoshe": {
      "action": 0,
-     "reserve": 10,
+     "reserve": 11,
      "hold": 2,
      "drop": 0,
-     "total": 12
+     "total": 13
     },
     "pianai": {
      "action": 0,
@@ -39,12 +39,12 @@
    },
    "newLive": {
     "beidirui": 3,
-    "xinguoshe": 1,
+    "xinguoshe": 2,
     "pianai": 4
    },
    "lines": {
     "beidirui": "本次 A 轨热点初筛新增 3 条线索入池待核；延续 12 条；另按当前时令生成 3 个 B 轨观察题眼（非新闻），先验证刚需再判断能否写成稿。",
-    "xinguoshe": "本次自动初筛新增 1 条人物线索入池待核；延续 11 条；五切片仅作初判，双源由编辑核原文后判断。",
+    "xinguoshe": "本次自动初筛新增 2 条人物线索入池待核；延续 11 条；五切片仅作初判，双源由编辑核原文后判断。",
     "pianai": "本次自动初筛新增 4 条四类线索入池待核；延续 21 条；四类 / 吃食 / 外地仅作初判，是否可写由编辑复核。"
    }
   },

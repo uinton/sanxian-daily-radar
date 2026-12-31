@@ -3,11 +3,11 @@
  "date": "2026-12-31",
  "weekday": "周四",
  "latestDate": "2026-12-31",
- "runAt": "2026-12-31 09:49",
- "generatedAt": "2026-12-31T09:49:41+08:00",
+ "runAt": "2026-12-31 14:27",
+ "generatedAt": "2026-12-31T14:27:22+08:00",
  "status": "ok",
  "runLabel": "每日自动扫描",
- "sourceNote": "自动扫描完成：16/16 个探针正常返回；新增 8 条线索池条目。",
+ "sourceNote": "自动扫描完成：16/16 个探针正常返回；新增 9 条线索池条目。",
  "site": {
   "name": "三线",
   "fullName": "三线 · 每日选题雷达",
@@ -4548,6 +4548,199 @@
    }
   },
   {
+   "id": "live-xinguoshe-a92e914b",
+   "brand": "xinguoshe",
+   "title": "70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位",
+   "rawTitle": "70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位",
+   "dek": "再比如反复教导孩子尊重身边每一个劳动者,不能把家里的员工当下人,儿子长大后还会专门约 退休 的老司机一起吃饭。 五个孩子如今各有各的人生轨迹,有人...",
+   "status": "pool",
+   "statusLabel": "自动发现 · 待核原文",
+   "statusGroup": "reserve",
+   "score": 74,
+   "scoreModel": "人物稿五维（编辑辅助）（自动初筛）",
+   "scoreBreakdown": [
+    {
+     "label": "身份匹配",
+     "score": 20,
+     "max": 20,
+     "note": "按年龄 / 退休信号自动估计；退休前身份与退休状态待核"
+    },
+    {
+     "label": "切片强度",
+     "score": 18,
+     "max": 20,
+     "note": "标题有动作线索；长期性与主切片待读原文"
+    },
+    {
+     "label": "数字反差",
+     "score": 18,
+     "max": 20,
+     "note": "标题摘要中出现可核数字；具体口径待原文核验"
+    },
+    {
+     "label": "双源完备",
+     "score": 8,
+     "max": 20,
+     "note": "自动扫描只找到 1 条索引来源，未证明独立采写"
+    },
+    {
+     "label": "切片密度",
+     "score": 10,
+     "max": 20,
+     "note": "主切片初判：待判（仅据标题/摘要，未对近三篇台账）"
+    }
+   ],
+   "verdict": "自动扫描在「银发栏目 · 退休校长」探针中发现这条新果社线索，已通过入口初筛；身份按标题退休 / 60 岁以上信号初筛通过；五切片初判：待判（仅据标题摘要，未对近三篇台账）。在职、逝者、政策会议、机构通稿、财经或家庭纠纷已在入口排除；双源与本人身份仍待原文核。 未打开原文、未核事实，只作为线索入池，不可直接写成稿。",
+   "tags": [
+    "自动发现",
+    "待核原文",
+    "切片待判",
+    "银发栏目 · 退休校长"
+   ],
+   "origin": "live",
+   "firstSeen": "2026-12-31",
+   "lastChecked": "2026-12-31",
+   "isNew": true,
+   "carried": false,
+   "whyNow": [
+    "发布时间：2026-12-30 19:27（距今约 0.8 天）。",
+    "由每日按账号规则运行的自动探针「银发栏目 · 退休校长」命中。",
+    "规则初判：五切片方向为「待判」（标题词推断，待读原文与台账确认）。",
+    "进入线索池只为节省人工翻找；是否写稿仍需补源与编辑判断。"
+   ],
+   "facts": [
+    {
+     "label": "检索标题",
+     "value": "70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位"
+    },
+    {
+     "label": "检索摘要",
+     "value": "再比如反复教导孩子尊重身边每一个劳动者,不能把家里的员工当下人,儿子长大后还会专门约 退休 的老司机一起吃饭。 五个孩子如今各有各的人生轨迹,有人..."
+    },
+    {
+     "label": "发布时间",
+     "value": "2026-12-30 19:27（距今约 0.8 天）"
+    },
+    {
+     "label": "索引来源",
+     "value": "网易（360资讯）"
+    },
+    {
+     "label": "发现探针",
+     "value": "银发栏目 · 退休校长"
+    },
+    {
+     "label": "证据等级",
+     "value": "C · 检索索引（未打开原文）"
+    },
+    {
+     "label": "规则初判（自动）",
+     "value": "五切片初判：待判；候选：微小连接；六源归属：老龄与银发栏目"
+    }
+   ],
+   "quote": null,
+   "angle": {
+    "lead": "自动扫描只完成“发现”。先打开原文逐项核实，再决定是否值得按账号规则加工成稿。",
+    "headlines": [],
+    "structure": [],
+    "avoid": [
+     "不得把检索标题当事实直接改写。",
+     "不得编造摘要中没有的人物、数字或引语。"
+    ]
+   },
+   "sections": [
+    {
+     "title": "自动初筛通过依据",
+     "items": [
+      "探针：银发栏目 · 退休校长（查询词：退休 校长）。",
+      "来源分组：老龄与银发栏目。",
+      "时效：距今约 0.8 天；初筛仅看索引元数据。"
+     ]
+    },
+    {
+     "title": "新果社规则 · 自动初判",
+     "items": [
+      "六源归属：老龄与银发栏目；探针查询词：退休 校长。",
+      "五切片初判：待判（待判）；候选：微小连接。只作阅读入口，最终的主 / 辅切片须读原文结合台账。",
+      "入口已排除：在职或 50 多岁外聘、逝者缅怀、政策会议、机构办学通稿、境外财经资讯、商业达人、家庭纠纷。",
+      "双源与口径仍待核：当前只有 1 条检索索引，不证明权威媒体原创或独立采写；标题 ≠ 事实。"
+     ]
+    }
+   ],
+   "sourceChain": [
+    {
+     "name": "360资讯 · 网易",
+     "date": "2026-12-30",
+     "level": "C · 检索索引（未核原文）",
+     "role": "线索发现",
+     "url": "https://www.163.com/dy/article/LFDUVIED0526DTVF.html",
+     "note": "新闻检索索引，只证明标题 / 摘要被索引；不等同于原媒体一手报道，需打开链接核原文。"
+    }
+   ],
+   "gates": [
+    {
+     "label": "入口筛选",
+     "state": "pass",
+     "note": "通过账号关键词初筛，不等于内容质量通过。"
+    },
+    {
+     "label": "原文与证据",
+     "state": "pending",
+     "note": "尚未打开原文；事实、日期、对象与来源等级均待核。"
+    }
+   ],
+   "missing": [
+    {
+     "label": "打开原文并核身份",
+     "level": "blocker",
+     "detail": "核年龄、退休状态、原职业与长期动作；在职者必退。"
+    },
+    {
+     "label": "双源与切片",
+     "level": "needed",
+     "detail": "至少两条独立采写链，其中一条权威媒体原创；再对照近三篇切片台账。"
+    }
+   ],
+   "nextActions": [
+    "标题不足以初判主切片：打开原文，先对照五切片台账找主切片，再决定是否入池。",
+    "打开原文，判断是否仍在职、是否超过一年无更新、是不是表彰通稿。",
+    "摘出可核数字与至少一处动作细节；不要引用标题里没有的引语。",
+    "检索第二采写链；补不齐就只留池，不排稿。"
+   ],
+   "risks": [
+    "自动抓取只读索引，可能标题党或与账号定位偏差；必须打开原文核验。",
+    "若来源为转载/聚合，应追溯原媒体；同链转载不算第二来源。",
+    "抓取失败或 0 条命中时只留痕，不补写。"
+   ],
+   "meta": {
+    "probeId": "xg-silver",
+    "probeLabel": "银发栏目 · 退休校长",
+    "query": "退休 校长",
+    "category": "切片待判",
+    "sourceGroup": "老龄与银发栏目",
+    "classification": {
+     "slice": "待判",
+     "sliceConfidence": "待判",
+     "sliceCandidates": [
+      "微小连接"
+     ],
+     "sliceScores": {
+      "微小连接": 1,
+      "慢价值": 0,
+      "专业思维的第二人生": 0,
+      "私人记忆的公共性": 0,
+      "笨拙权": 0
+     }
+    },
+    "rulesVersion": "2026-12-29",
+    "publishedAt": "2026-12-30T19:27:22.089018+08:00",
+    "ageDays": 0.8,
+    "provider": "360资讯",
+    "linkHost": "163.com",
+    "sourceName": "网易"
+   }
+  },
+  {
    "id": "live-xinguoshe-6334511f",
    "brand": "xinguoshe",
    "title": "带出一群\"巧手\",大庆退休女工用非遗\"鱼皮画\",刻画生动油田故事",
@@ -8743,16 +8936,16 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 9,
+   "fresh": 8,
    "matched": 5,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 1,
+   "older": 2,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3261,
+   "durationMs": 2891,
    "topTitles": [
     "卫生监督所并入市疾控中心,完成疾控与卫生监督的深度融合!组织30余...",
     "我市一起卫生监督案例获评2025年度全省传染病防治监督优秀案例",
@@ -8764,16 +8957,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E5%85%AC%E5%85%B1%E5%9C%BA%E6%89%80+%E5%8D%AB%E7%94%9F%E7%9B%91%E7%9D%A3",
      "status": "ok",
      "fetched": 10,
-     "fresh": 9,
+     "fresh": 8,
      "matched": 5,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 1,
+     "older": 2,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 3261
+     "durationMs": 2891
     }
    ]
   },
@@ -8792,17 +8985,17 @@
    "googleUrl": "https://news.google.com/rss/search?q=%E5%85%AC%E5%85%B1%E5%9C%BA%E6%89%80+%E6%8E%A7%E7%83%9F+when%3A21d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
    "status": "ok",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
-   "fetched": 36,
-   "fresh": 22,
+   "fetched": 32,
+   "fresh": 18,
    "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 10,
+   "older": 13,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3919,
+   "durationMs": 3821,
    "topTitles": [
     "《控烟法》新规定于2027年1月1日生效 《控烟法》新规定于2027年1月1日生效"
    ],
@@ -8821,23 +9014,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2155
+     "durationMs": 2158
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E5%85%AC%E5%85%B1%E5%9C%BA%E6%89%80+%E6%8E%A7%E7%83%9F&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt30240",
      "status": "no_match",
-     "fetched": 10,
-     "fresh": 4,
+     "fetched": 6,
+     "fresh": 0,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 2,
+     "older": 5,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 225
+     "durationMs": 160
     },
     {
      "engine": "Google新闻RSS",
@@ -8853,7 +9046,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 238
+     "durationMs": 202
     }
    ]
   },
@@ -8882,7 +9075,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1852,
+   "durationMs": 2158,
    "topTitles": [
     "张家口经开区城管局常态化整治餐饮油烟",
     "整治餐饮油烟污染!武川县开展专项联合检查",
@@ -8903,7 +9096,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1852
+     "durationMs": 2158
     }
    ]
   },
@@ -8923,16 +9116,16 @@
    "status": "no_match",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
    "fetched": 23,
-   "fresh": 6,
+   "fresh": 7,
    "matched": 0,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 14,
+   "older": 9,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3708,
+   "durationMs": 3527,
    "topTitles": [],
    "attempts": [
     {
@@ -8949,23 +9142,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1809
+     "durationMs": 1928
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E9%85%92%E5%BA%97+%E5%8D%AB%E7%94%9F+%E5%A4%84%E7%BD%9A&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt14400",
      "status": "no_match",
      "fetched": 10,
-     "fresh": 0,
+     "fresh": 1,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 7,
+     "older": 2,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 339
+     "durationMs": 91
     },
     {
      "engine": "Google新闻RSS",
@@ -8981,7 +9174,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 259
+     "durationMs": 207
     }
    ]
   },
@@ -9005,12 +9198,12 @@
    "matched": 0,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 11,
+   "older": 19,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3507,
+   "durationMs": 3924,
    "topTitles": [],
    "attempts": [
     {
@@ -9027,23 +9220,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1775
+     "durationMs": 2318
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E5%AD%A6%E6%A0%A1+%E5%8D%AB%E7%94%9F+%E6%8A%BD%E6%A3%80&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt20160",
-     "status": "no_match",
+     "status": "filtered",
      "fetched": 10,
      "fresh": 0,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 2,
+     "older": 10,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 238
+     "durationMs": 89
     },
     {
      "engine": "Google新闻RSS",
@@ -9059,7 +9252,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 193
+     "durationMs": 216
     }
    ]
   },
@@ -9077,18 +9270,18 @@
    "fallbackUrl": "https://www.bing.com/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt14400",
    "googleUrl": "https://news.google.com/rss/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F+when%3A10d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
    "status": "no_match",
-   "engine": "360资讯 + 必应网页",
-   "fetched": 20,
-   "fresh": 9,
+   "engine": "360资讯 + 必应网页 + Google新闻RSS",
+   "fetched": 77,
+   "fresh": 69,
    "matched": 0,
-   "aiDropped": 0,
+   "aiDropped": 8,
    "duplicate": 0,
    "older": 2,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
-   "error": "Google新闻RSS: HTTP 429",
-   "durationMs": 4364,
+   "error": "",
+   "durationMs": 4615,
    "topTitles": [],
    "attempts": [
     {
@@ -9105,39 +9298,39 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2531
+     "durationMs": 2942
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt14400",
-     "status": "no_match",
-     "fetched": 10,
-     "fresh": 0,
+     "status": "filtered",
+     "fetched": 9,
+     "fresh": 2,
      "matched": 0,
-     "aiDropped": 0,
+     "aiDropped": 7,
      "duplicate": 0,
      "older": 2,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 155
+     "durationMs": 90
     },
     {
      "engine": "Google新闻RSS",
      "url": "https://news.google.com/rss/search?q=%E6%B0%91%E5%AE%BF+%E5%8D%AB%E7%94%9F+when%3A10d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
-     "status": "error",
-     "fetched": 0,
-     "fresh": 0,
+     "status": "no_match",
+     "fetched": 58,
+     "fresh": 58,
      "matched": 0,
-     "aiDropped": 0,
+     "aiDropped": 1,
      "duplicate": 0,
      "older": 0,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
-     "error": "HTTP 429",
-     "durationMs": 376
+     "error": "",
+     "durationMs": 282
     }
    ]
   },
@@ -9166,7 +9359,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2041,
+   "durationMs": 2965,
    "topTitles": [
     "考证书、打太极、当陪审员:67岁教师把退休生活过成\"第二课堂\""
    ],
@@ -9185,7 +9378,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2041
+     "durationMs": 2965
     }
    ]
   },
@@ -9205,16 +9398,16 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 3,
+   "fresh": 1,
    "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 6,
+   "older": 8,
    "unknown": 1,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2616,
+   "durationMs": 1655,
    "topTitles": [
     "带出一群\"巧手\",大庆退休女工用非遗\"鱼皮画\",刻画生动油田故事"
    ],
@@ -9224,16 +9417,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E9%80%80%E4%BC%91+%E5%B7%A5%E5%8C%A0",
      "status": "ok",
      "fetched": 10,
-     "fresh": 3,
+     "fresh": 1,
      "matched": 1,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 6,
+     "older": 8,
      "unknown": 1,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2616
+     "durationMs": 1655
     }
    ]
   },
@@ -9253,18 +9446,18 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 3,
+   "fresh": 5,
    "matched": 2,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 5,
+   "older": 3,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2401,
+   "durationMs": 1606,
    "topTitles": [
-    "三十余年薪火赓续 银发艺韵润泽温县",
+    "70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位",
     "郑强已确认:离开杭州,去贵州当校长,临近退休又去了山西"
    ],
    "attempts": [
@@ -9273,16 +9466,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E9%80%80%E4%BC%91+%E6%A0%A1%E9%95%BF",
      "status": "ok",
      "fetched": 10,
-     "fresh": 3,
+     "fresh": 5,
      "matched": 2,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 5,
+     "older": 3,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2401
+     "durationMs": 1606
     }
    ]
   },
@@ -9301,17 +9494,17 @@
    "googleUrl": "https://news.google.com/rss/search?q=%E8%80%81%E5%B9%B4%E5%A4%A7%E5%AD%A6+%E5%AD%A6%E5%91%98+when%3A6d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
    "status": "no_match",
    "engine": "360资讯 + 必应网页 + Google新闻RSS",
-   "fetched": 38,
-   "fresh": 26,
+   "fetched": 37,
+   "fresh": 28,
    "matched": 0,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 9,
+   "older": 6,
    "unknown": 0,
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 4259,
+   "durationMs": 3700,
    "topTitles": [],
    "attempts": [
     {
@@ -9328,23 +9521,23 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2523
+     "durationMs": 2020
     },
     {
      "engine": "必应网页",
      "url": "https://www.bing.com/search?q=%E8%80%81%E5%B9%B4%E5%A4%A7%E5%AD%A6+%E5%AD%A6%E5%91%98&setlang=zh-Hans&cc=CN&count=20&qft=+filterui:age-lt8640",
      "status": "no_match",
-     "fetched": 10,
-     "fresh": 0,
+     "fetched": 9,
+     "fresh": 2,
      "matched": 0,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 9,
+     "older": 6,
      "unknown": 0,
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 191
+     "durationMs": 107
     },
     {
      "engine": "Google新闻RSS",
@@ -9360,7 +9553,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 244
+     "durationMs": 271
     }
    ]
   },
@@ -9389,7 +9582,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 3642,
+   "durationMs": 3244,
    "topTitles": [],
    "attempts": [
     {
@@ -9406,7 +9599,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1890
+     "durationMs": 1605
     },
     {
      "engine": "必应网页",
@@ -9422,7 +9615,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 231
+     "durationMs": 116
     },
     {
      "engine": "Google新闻RSS",
@@ -9438,7 +9631,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 220
+     "durationMs": 221
     }
    ]
   },
@@ -9467,7 +9660,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1933,
+   "durationMs": 1854,
    "topTitles": [
     "浙江杭州:西湖迎新市集开启 荷桂跨季相逢串联烟火与共富"
    ],
@@ -9486,7 +9679,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1933
+     "durationMs": 1854
     }
    ]
   },
@@ -9515,7 +9708,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 1980,
+   "durationMs": 1740,
    "topTitles": [
     "拱墅:勇当现代化国际大都市建设排头兵"
    ],
@@ -9534,7 +9727,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 1980
+     "durationMs": 1740
     }
    ]
   },
@@ -9555,7 +9748,7 @@
    "engine": "360资讯",
    "fetched": 10,
    "fresh": 5,
-   "matched": 2,
+   "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
    "older": 5,
@@ -9563,9 +9756,8 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2365,
+   "durationMs": 1698,
    "topTitles": [
-    "跟着鱼灯去辞岁,杭州德寿宫连开四晚夜游",
     "杭州一艺术空间开启全新展览 二十位艺术家以猫为媒连接艺术与领养"
    ],
    "attempts": [
@@ -9575,7 +9767,7 @@
      "status": "ok",
      "fetched": 10,
      "fresh": 5,
-     "matched": 2,
+     "matched": 1,
      "aiDropped": 0,
      "duplicate": 0,
      "older": 5,
@@ -9583,7 +9775,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2365
+     "durationMs": 1698
     }
    ]
   },
@@ -9603,16 +9795,16 @@
    "status": "ok",
    "engine": "360资讯",
    "fetched": 10,
-   "fresh": 5,
+   "fresh": 8,
    "matched": 1,
    "aiDropped": 0,
    "duplicate": 0,
-   "older": 4,
+   "older": 2,
    "unknown": 0,
    "unknownSkipped": 0,
-   "scopeDropped": 1,
+   "scopeDropped": 2,
    "error": "",
-   "durationMs": 1691,
+   "durationMs": 1692,
    "topTitles": [
     "浙江绍兴:水乡古镇里寻年俗风情"
    ],
@@ -9622,16 +9814,16 @@
      "url": "https://news.so.com/ns?j=0&rank=pdate&src=sort_time&q=%E6%B5%99%E6%B1%9F+%E6%B0%91%E4%BF%97+%E6%B4%BB%E5%8A%A8",
      "status": "ok",
      "fetched": 10,
-     "fresh": 5,
+     "fresh": 8,
      "matched": 1,
      "aiDropped": 0,
      "duplicate": 0,
-     "older": 4,
+     "older": 2,
      "unknown": 0,
      "unknownSkipped": 0,
-     "scopeDropped": 1,
+     "scopeDropped": 2,
      "error": "",
-     "durationMs": 1691
+     "durationMs": 1692
     }
    ]
   },
@@ -9660,7 +9852,7 @@
    "unknownSkipped": 0,
    "scopeDropped": 0,
    "error": "",
-   "durationMs": 2401,
+   "durationMs": 2383,
    "topTitles": [
     "\"中国黄酒之都\" 浙江绍兴:老中青三代比拼酿酒技艺",
     "浙江绍兴黄酒冬酿忙",
@@ -9681,7 +9873,7 @@
      "unknownSkipped": 0,
      "scopeDropped": 0,
      "error": "",
-     "durationMs": 2400
+     "durationMs": 2382
     }
    ]
   }
@@ -9774,7 +9966,7 @@
    }
   ]
  },
- "scanDurationMs": 56356,
+ "scanDurationMs": 53886,
  "brandRuns": {
   "beidirui": {
    "counts": {
@@ -9785,7 +9977,7 @@
     "total": 15
    },
    "verdict": "本次 A 轨热点初筛新增 3 条线索入池待核；延续 12 条；另按当前时令生成 3 个 B 轨观察题眼（非新闻），先验证刚需再判断能否写成稿。",
-   "run": "09:49",
+   "run": "14:27",
    "itemIds": [
     "bd-suda-f1",
     "bd-xjtu-f1",
@@ -10068,19 +10260,20 @@
   "xinguoshe": {
    "counts": {
     "action": 0,
-    "reserve": 10,
+    "reserve": 11,
     "hold": 2,
     "drop": 0,
-    "total": 12
+    "total": 13
    },
-   "verdict": "本次自动初筛新增 1 条人物线索入池待核；延续 11 条；五切片仅作初判，双源由编辑核原文后判断。",
-   "run": "09:49",
+   "verdict": "本次自动初筛新增 2 条人物线索入池待核；延续 11 条；五切片仅作初判，双源由编辑核原文后判断。",
+   "run": "14:27",
    "itemIds": [
     "xg-yang-dunyi",
     "live-xinguoshe-418ba006",
     "live-xinguoshe-9747ce28",
     "xg-zhang-shubi",
     "xg-chen-jinao",
+    "live-xinguoshe-a92e914b",
     "live-xinguoshe-6334511f",
     "live-xinguoshe-e725b9df",
     "live-xinguoshe-1e575038",
@@ -10094,10 +10287,10 @@
     "ok": 5,
     "failed": 0
    },
-   "newLive": 1,
+   "newLive": 2,
    "carried": 11,
    "brief": {
-    "headline": "六源：5 路自动探针 + 1 路编辑补源；本日自动探针 5/5 路正常，自动初筛人物线索 1 条。",
+    "headline": "六源：5 路自动探针 + 1 路编辑补源；本日自动探针 5/5 路正常，自动初筛人物线索 2 条。",
     "ruleNote": "人物稿主线，六源都跑（五路自动 + 编辑主动补源）。按五切片做标题词初判；没有合格人物线索就写“本日无新稿”，不拿政策、旧稿、旧闻凑数。双源是否补齐由编辑核原文后判断。",
     "sources": [
      {
@@ -10157,6 +10350,15 @@
     ],
     "autoCards": [
      {
+      "id": "live-xinguoshe-a92e914b",
+      "title": "70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位",
+      "score": 74,
+      "pill": "切片待判",
+      "probe": "银发栏目 · 退休校长",
+      "sourceGroup": "老龄与银发栏目",
+      "firstGap": "打开原文并核身份"
+     },
+     {
       "id": "live-xinguoshe-1e575038",
       "title": "三十余年薪火赓续 银发艺韵润泽温县",
       "score": 57,
@@ -10166,12 +10368,12 @@
       "firstGap": "打开原文并核身份"
      }
     ],
-    "autoCount": 1,
+    "autoCount": 2,
     "seasonalCards": [],
     "seasonalCount": 0,
     "tally": {
      "slice": {
-      "待判": 1
+      "待判": 2
      },
      "note": "五切片初判只作阅读入口；最终主 / 辅切片须打开原文并结合近三篇台账。"
     },
@@ -10188,7 +10390,7 @@
     "total": 25
    },
    "verdict": "本次自动初筛新增 4 条四类线索入池待核；延续 21 条；四类 / 吃食 / 外地仅作初判，是否可写由编辑复核。",
-   "run": "09:49",
+   "run": "14:27",
    "itemIds": [
     "city-liangzhu-market",
     "city-xixing-duck",
@@ -10233,8 +10435,8 @@
       "tone": "hit",
       "probes": 3,
       "ok": 3,
-      "hits": 4,
-      "note": "命中 4 条线索，待核原文"
+      "hits": 3,
+      "note": "命中 3 条线索，待核原文"
      },
      {
       "label": "外地可发卡",
@@ -10309,7 +10511,7 @@
    "weekday": "周四",
    "status": "ok",
    "source": "auto_scan",
-   "generatedAt": "2026-12-31T09:49:41+08:00",
+   "generatedAt": "2026-12-31T14:27:22+08:00",
    "counts": {
     "beidirui": {
      "new": 3,
@@ -10317,9 +10519,9 @@
      "total": 15
     },
     "xinguoshe": {
-     "new": 1,
+     "new": 2,
      "carried": 11,
-     "total": 12
+     "total": 13
     },
     "pianai": {
      "new": 4,
@@ -10333,7 +10535,7 @@
      "延续昨日候选 / 备选 12 条（昨日卡片已降为待复核）。"
     ],
     "xinguoshe": [
-     "自动新增 1 条线索入池待核：三十余年薪火赓续 银发艺韵润泽温县",
+     "自动新增 2 条线索入池待核：70岁谢玲玲:离异三十年,养大5个孩子,拿到博士学位；三十余年薪火赓续 银发艺韵润泽温县",
      "延续昨日候选 / 备选 11 条（昨日卡片已降为待复核）。"
     ],
     "pianai": [
