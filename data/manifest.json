@@ -1,11 +1,53 @@
 {
  "schemaVersion": 1,
  "windowDays": 8,
- "today": "2027-01-01",
- "latestDate": "2027-01-01",
- "updatedAt": "2027-01-01T11:57:04+08:00",
- "runAt": "2027-01-01 11:57",
+ "today": "2027-01-02",
+ "latestDate": "2027-01-02",
+ "updatedAt": "2027-01-02T11:38:14+08:00",
+ "runAt": "2027-01-02 11:38",
  "days": [
+  {
+   "date": "2027-01-02",
+   "weekday": "周六",
+   "available": true,
+   "status": "ok",
+   "generatedAt": "2027-01-02T11:38:14+08:00",
+   "runAt": "2027-01-02 11:38",
+   "total": 39,
+   "counts": {
+    "beidirui": {
+     "action": 0,
+     "reserve": 12,
+     "hold": 0,
+     "drop": 0,
+     "total": 12
+    },
+    "xinguoshe": {
+     "action": 0,
+     "reserve": 9,
+     "hold": 0,
+     "drop": 0,
+     "total": 9
+    },
+    "pianai": {
+     "action": 0,
+     "reserve": 18,
+     "hold": 0,
+     "drop": 0,
+     "total": 18
+    }
+   },
+   "newLive": {
+    "beidirui": 1,
+    "xinguoshe": 2,
+    "pianai": 3
+   },
+   "lines": {
+    "beidirui": "本次 A 轨热点初筛新增 1 条线索入池待核；延续 11 条；另按当前时令生成 3 个 B 轨观察题眼（非新闻），先验证刚需再判断能否写成稿。",
+    "xinguoshe": "本次自动初筛新增 2 条人物线索入池待核；延续 7 条；五切片仅作初判，双源由编辑核原文后判断。",
+    "pianai": "本次自动初筛新增 3 条四类线索入池待核；延续 15 条；四类 / 吃食 / 外地仅作初判，是否可写由编辑复核。"
+   }
+  },
   {
    "date": "2027-01-01",
    "weekday": "周五",
@@ -197,16 +239,6 @@
   {
    "date": "2026-12-26",
    "weekday": "周六",
-   "available": false,
-   "status": "missing",
-   "total": 0,
-   "counts": {},
-   "newLive": {},
-   "lines": {}
-  },
-  {
-   "date": "2026-12-25",
-   "weekday": "周五",
    "available": false,
    "status": "missing",
    "total": 0,
